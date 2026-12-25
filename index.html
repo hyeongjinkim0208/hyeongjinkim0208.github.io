@@ -977,7 +977,7 @@
           <div class="row">
             <div class="y">2025</div>
             <div class="b">
-              <p class="auth">MRTC–Yonsei IPHC Academic Forum</p>
+              <p class="auth">Korean Association of Public Finance Fall Conference · MRTC–Yonsei IPHC Academic Forum</p>
             </div>
           </div>
           <div class="row">
@@ -1212,19 +1212,49 @@
     show(cv.map[first] ? first : 'about');
     if (inner(root.getAttribute('data-tab'), hashName())) mark(hashName());
 
-    // Highlight the section in view
+    // Highlight the section in view: the one crossing a band 20–30% down the window
+    function atEnd() {
+      return window.pageYOffset > 0 && window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+    }
+    function tabIds() { return cv.map[root.getAttribute('data-tab')] || []; }
+    function bandId() {
+      var h = window.innerHeight, hit = '';
+      tabIds().forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        if (r.top <= h * 0.3 && r.bottom >= h * 0.2) hit = id;
+      });
+      return hit;
+    }
+    // At the end of the page a short last section cannot rise to that band, so there the section
+    // named in the address is marked if it is in view, and otherwise the last section of the tab
+    function endId() {
+      var ids = tabIds();
+      var el = ids.indexOf(hashName()) >= 0 ? document.getElementById(hashName()) : null;
+      if (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom > bar.getBoundingClientRect().bottom + 40 && r.top < window.innerHeight - 40) return el.id;
+      }
+      return ids[ids.length - 1];
+    }
     if ('IntersectionObserver' in window && sections.length) {
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+        entries.forEach(function (en) { if (en.isIntersecting && !atEnd()) mark(en.target.id); });
       }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
       sections.forEach(function (s) { io.observe(s); });
     }
 
-    // A hairline under the bar while it is pinned to the top
+    // A hairline under the bar while it is pinned to the top, and the section mark at the end of the page
     var queued = false;
+    var wasEnd = false;
     function pin() {
       queued = false;
       bar.classList.toggle('stuck', window.pageYOffset > 0 && bar.getBoundingClientRect().top <= barTop() + 0.5);
+      var end = atEnd();
+      if (end) mark(endId());
+      else if (wasEnd) { var id = bandId(); if (id) mark(id); }
+      wasEnd = end;
     }
     window.addEventListener('scroll', function () {
       if (!queued) { queued = true; requestAnimationFrame(pin); }
