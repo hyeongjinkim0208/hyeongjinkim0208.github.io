@@ -170,6 +170,16 @@
     border-bottom: 1px solid transparent;
   }
   .tabbar.stuck { border-bottom-color: var(--rule); }
+  /* Where the page is drawn under a system bar (the Claude app), cover what would scroll through the gap above the pinned tabs */
+  .tabbar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+  }
   .tabs, .nav { display: flex; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar, .nav::-webkit-scrollbar { display: none; }
   .tabs { gap: 30px; box-shadow: inset 0 -1px 0 var(--rule-strong); }
