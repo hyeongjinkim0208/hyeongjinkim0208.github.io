@@ -158,6 +158,20 @@
   }
   .copy:hover { background: var(--accent-soft); border-color: var(--accent); }
   .copy[data-done="1"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .links a {
+    font: 500 11.5px/1 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    padding: 8px 10px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .links a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
+  .print-only { display: none; }
 
   /* ---------- Tabs ---------- */
   /* One tab's sections show at a time; the script at the top of <main> says which section sits in which tab. */
@@ -222,6 +236,16 @@
   }
   .section h2 .count { font-family: var(--mono); font-size: 12px; color: var(--faint); font-weight: 400; font-variant-numeric: tabular-nums; }
   .note { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; max-width: 66ch; }
+  /* A small label that splits one list into groups (Working Papers: selected papers first) */
+  .group {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 22px;
+  }
+  .group:first-child { padding-top: 0; }
 
   .prose { max-width: 66ch; display: flex; flex-direction: column; gap: 14px; font-size: 17.5px; }
   .prose .lede { font-family: var(--display); font-size: 22px; line-height: 1.35; font-weight: 400; }
@@ -323,8 +347,41 @@
     .tabs { gap: 14px; }
     .tabs a { letter-spacing: 0.05em; }
   }
+  /* Print, and the PDF copy made by tools/build_pdf.py: one column on A4 at a smaller scale, every section in page order, light colours whatever the screen theme */
+  @page { size: A4; margin: 15mm 16mm 17mm; }
   @media print {
-    .tabbar, .copy { display: none; }
+    :root:not([data-print]), :root[data-theme="dark"] {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --ink: #14191E;
+      --muted: #4A545C;
+      --faint: #6A747C;
+      --rule: #D8DDDD;
+      --rule-strong: #AEB7BA;
+      --accent: #134C54;
+      --accent-ink: #134C54;
+      --accent-soft: #EEF4F5;
+      --focus: #134C54;
+    }
+    html { scroll-behavior: auto; }
+    .tabbar, .copy, .links { display: none; }
+    .print-only { display: block; margin-top: 10px; font-family: var(--mono); font-size: 13.5px; color: var(--muted); }
+    .page { max-width: none; padding: 0; zoom: 0.78; }
+    .grid, .ledger, .prose { display: block; }
+    .rail, .main { display: contents; }
+    .rail > * { margin-bottom: 20px; }
+    .rail > .updated { margin-bottom: 34px; }
+    .name { font-size: 38px; }
+    .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 40px; }
+    .contact li, .contact li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .main > .section { margin-bottom: 42px; }
+    .section h2, .note, .group, .kicker { break-after: avoid; }
+    .row { break-inside: avoid; }
+    .prose { max-width: 88ch; }
+    .prose p + p { margin-top: 14px; }
+    .note, .b { max-width: none; }
+    footer { margin-top: 30px; break-inside: avoid; }
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
@@ -343,6 +400,7 @@
         <h1 class="name">Hyeongjin Kim</h1>
         <p class="name-ko" lang="ko">김형진</p>
         <p class="role">Associate Research Fellow<br><span class="org">Migration Research &amp; Training Centre (MRTC), Gyeonggi-do, Korea</span></p>
+        <p class="print-only">hyeongjinkim0208.github.io · ORCID 0009-0001-0714-5371</p>
       </div>
 
       <div>
@@ -363,6 +421,10 @@
             <span><span class="lbl">Mobile</span><span class="val">+82 10 9774 5745</span></span>
           </li>
         </ul>
+        <div class="links">
+          <a href="https://github.com/hyeongjinkim0208/hyeongjinkim0208.github.io/releases/download/cv-pdf/Hyeongjin_Kim_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <a href="https://orcid.org/0009-0001-0714-5371" target="_blank" rel="noopener">ORCID</a>
+        </div>
       </div>
 
       <p class="updated">Last updated December 2026</p>
@@ -509,6 +571,7 @@
               <p class="auth">Youngbin Seo, <span class="me">Hyeongjin Kim</span>, and Heonjae Song</p>
               <p class="meta"><em>Korean Journal of Public Finance</em> (Korean Association of Public Finance), 18(1), 47–74</p>
               <p class="ko" lang="ko">서영빈, 김형진, 송헌재. 2025. 외국인 근로자가 기업의 투자와 고용에 미치는 영향과 이민 잉여 추정. 재정학연구 18(1), 47-74.</p>
+              <p class="doi"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003175440" target="_blank" rel="noopener">KCI ART003175440</a></p>
             </div>
           </div>
 
@@ -530,6 +593,7 @@
               <p class="auth">Hongki Kim, <span class="me">Hyeongjin Kim</span>, and Bong Guel Chun</p>
               <p class="meta"><em>Journal of Korean Economy Studies</em> (Association of Korean Economic Studies), 41(3), 29–54</p>
               <p class="ko" lang="ko">김홍기, 김형진, 전봉걸. 2023. 온누리상품권 소비촉진 효과와 활성화 방안 연구. 한국경제연구 41(3), 29-54.</p>
+              <p class="doi"><a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003005243" target="_blank" rel="noopener">KCI ART003005243</a></p>
             </div>
           </div>
 
@@ -551,6 +615,7 @@
               <p class="auth"><span class="me">Hyeongjin Kim</span> and Bong Guel Chun</p>
               <p class="meta"><em>Korean Journal of Sport Management</em> (Korean Society for Sport Management), 28(1), 32–43</p>
               <p class="ko" lang="ko">김형진, 전봉걸. 2023. 기업의 운동경기부 설치·운영에 대한 조세특례제도의 효과성 분석. 한국스포츠산업경영학회지 28(1), 32-43.</p>
+              <p class="doi"><a href="https://doi.org/10.31308/KSSM.28.1.32" target="_blank" rel="noopener">doi:10.31308/KSSM.28.1.32</a></p>
             </div>
           </div>
 
@@ -570,96 +635,87 @@
 
       <section class="section" id="working-papers">
         <h2>Working Papers <span class="count">14</span></h2>
+        <p class="note">Drafts are available upon request (<a href="mailto:hj.kim@mrtc.or.kr">hj.kim@mrtc.or.kr</a>).</p>
         <div class="ledger">
-          <div class="row">
-            <div class="y">Under review</div>
-            <div class="b">
-              <p class="t">Industry-Targeted Immigration as a Place-Based Labor Supply Shock: Evidence from Korean Shipbuilding</p>
-              <p class="meta">Under review at <em>Regional Science and Urban Economics</em>, submitted November 2026</p>
-            </div>
-          </div>
+          <p class="group">Selected</p>
           <div class="row">
             <div class="y">Under review</div>
             <div class="b">
               <p class="t">Industrial Parks, Local Employment, and Land Values: Evidence from Korea</p>
-              <p class="meta">Under review at the <em>Journal of Public Economics</em>, submitted October 2026</p>
-            </div>
-          </div>
-          <div class="row">
-            <div class="y">Under review</div>
-            <div class="b">
-              <p class="t">Distance Rules, Chain Location, and Protected Incumbents: Evidence from Korea's Bakery Restrictions</p>
-              <p class="meta">Under review at the <em>International Journal of Industrial Organization</em>, submitted October 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">Do Factories Build Up? Footprint Limits and Manufacturing Floor Space</p>
-              <p class="meta">Submitted to <em>The Review of Economics and Statistics</em>, December 2026</p>
-            </div>
-          </div>
-          <div class="row">
-            <div class="y">Submitted</div>
-            <div class="b">
-              <p class="t">Minimum tenure requirements and the timing of plant relocations in Korea</p>
-              <p class="meta">Submitted to the <em>Journal of Public Economics</em>, December 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">Before the Factories Arrive: When Farmland Designated for Industry Leaves Cultivation in Vietnam</p>
-              <p class="meta">Submitted to the <em>Journal of Development Economics</em>, December 2026</p>
+            </div>
+          </div>
+          <p class="group">Other working papers</p>
+          <div class="row">
+            <div class="y">Under review</div>
+            <div class="b">
+              <p class="t">Industry-Targeted Immigration as a Place-Based Labor Supply Shock: Evidence from Korean Shipbuilding</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="y">Under review</div>
+            <div class="b">
+              <p class="t">Distance Rules, Chain Location, and Protected Incumbents: Evidence from Korea's Bakery Restrictions</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="y">Submitted</div>
+            <div class="b">
+              <p class="t">Minimum Tenure Requirements and the Timing of Plant Relocations in Korea</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">When Official Counts Agree on Local Population Growth but Disagree by Origin: Evidence from South Korea</p>
-              <p class="meta">Submitted to the <em>Journal of Official Statistics</em>, December 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">Homogenization within Journals: The Narrowing Grammar of Korean Scholarly Abstracts in the Age of Large Language Models</p>
-              <p class="meta">Submitted to <em>Scientometrics</em>, December 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
-              <p class="t">Ending advisory entry restrictions: evidence from Korea's factory register</p>
-              <p class="meta">Submitted to <em>Eurasian Business Review</em>, December 2026</p>
+              <p class="t">Ending Advisory Entry Restrictions: Evidence from Korea's Factory Register</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">When Guest Workers Stopped Coming: Firm Investment and R&amp;D in Korea</p>
-              <p class="meta">Submitted to <em>Oxford Economic Papers</em>, December 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">Automation and Alternatives to Foreign Labor among Small Manufacturers in Korea's Employment Permit System</p>
-              <p class="meta">Submitted to <em>Applied Economics</em>, December 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Submitted</div>
             <div class="b">
               <p class="t">Skilled Visas and Workplace Responsibility: Evidence from Korean Manufacturing</p>
-              <p class="meta">Submitted to <em>Migration Studies</em>, November 2026</p>
             </div>
           </div>
           <div class="row">
             <div class="y">Draft</div>
             <div class="b">
               <p class="t">Do Temporary Migrant Workers Raise Productivity or Relieve Labour Shortages? Evidence from Korea’s Employment Permit System</p>
-              <p class="auth">with J. Y. So, C. Choe, and H. Song</p>
+              <p class="auth">with Junyoung So, Chung Choe, and Heonjae Song</p>
             </div>
           </div>
           <div class="row">
@@ -672,13 +728,19 @@
       </section>
 
       <section class="section" id="work-in-progress">
-        <h2>Work in Progress <span class="count">4</span></h2>
+        <h2>Work in Progress <span class="count">5</span></h2>
         <p class="note">Projects in design, analysis, or drafting. Titles are tentative.</p>
         <div class="ledger">
           <div class="row">
             <div class="y">In progress</div>
             <div class="b">
               <p class="t">When Troops Left: Local Service Adjustment to USFK and Korean Army Drawdowns</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="y">In progress</div>
+            <div class="b">
+              <p class="t">Penalizing the Gatekeepers: University Visa Sanctions, International Enrollment, and Overstaying in South Korea</p>
             </div>
           </div>
           <div class="row">
@@ -696,7 +758,7 @@
           <div class="row">
             <div class="y">In progress</div>
             <div class="b">
-              <p class="t">fireworks RCT</p>
+              <p class="t">Whose Circumstances Count? Compliance Costs, Immigrant Neighbors, and Natives' Responses to Everyday Rule Violations</p>
             </div>
           </div>
         </div>
@@ -1135,8 +1197,7 @@
     var S_RANK = { 'Forthcoming': 0, 'Revise and resubmit': 1, 'Under review': 2, 'Submitted': 3, 'Draft': 4, 'In progress': 5 };
     var UR_WORDS = ['심사 시작', 'under review'];
     var G_RANK = { ready: 0, drafting: 1, analysis: 2, design: 3, unknown: 4 };
-    var THE = ['Journal of', 'Review of', 'Annals of', 'Quarterly Journal', 'International Journal'];
-    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var GROUPS = ['Selected', 'Other working papers'];
     var got = {};
 
     function parse(result) {
@@ -1172,10 +1233,6 @@
       if (itemState(p, '통합본') === 'done' || sent) return { sec: 'wp', status: 'Draft' };
       return { sec: 'wip', status: 'In progress' };
     }
-    function monthYear(iso) {
-      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
-      return m ? MONTHS[Number(m[2]) - 1] + ' ' + m[1] : '';
-    }
     function el(tag, cls, text) {
       var e = document.createElement(tag);
       if (cls) e.className = cls;
@@ -1189,6 +1246,7 @@
       var ledger = sec && sec.querySelector('.ledger');
       if (!ledger) return;
       var ov = ent.overrides || {};
+      var feat = Array.isArray(ent.featured) ? ent.featured : [];
       var rows = [];
       doc.papers.forEach(function (p, i) {
         var cv = ov[p.paper_id] || p.cv || {};
@@ -1197,7 +1255,7 @@
         var status = at.status;
         var journal = (status === 'Draft' || status === 'In progress') ? '' : (cv.journal || String(p.target_journal || '').replace(/\s*[\(（].*$/, '').trim());
         if (status === 'Submitted' && underReview(p, journal)) status = 'Under review';
-        rows.push({ i: i, sec: at.sec, status: status, journal: journal, title: String(cv.title || p.title || '').trim(),
+        rows.push({ i: i, id: p.paper_id, sec: at.sec, status: status, journal: journal, title: String(cv.title || p.title || '').trim(),
           authors: String(cv.authors || '').trim(), sub: String(p.submitted_on || ''), stage: p.stage || 'unknown' });
       });
       rows.sort(function (a, b) {
@@ -1213,18 +1271,11 @@
         row.append(el('div', 'y', r.status), b);
         b.append(el('p', 't', r.title));
         if (r.authors) b.append(el('p', 'auth', r.authors));
+        // 학술지 이름은 수정 요청부터 보임, Submitted 와 Under review 는 설명 줄 없이 연도 칸의 상태만(HJ 결정 2026-12-25)
         var meta = null;
-        if (r.status === 'Submitted') {
-          var when = monthYear(r.sub);
-          var the = THE.some(function (x) { return r.journal.indexOf(x) === 0; }) ? 'the ' : '';
-          meta = ['Submitted to ' + the, r.journal, when ? ', ' + when : ''];
-        } else if (r.status === 'Under review') {
-          var the2 = THE.some(function (x) { return r.journal.indexOf(x) === 0; }) ? 'the ' : '';
-          var when2 = monthYear(r.sub);
-          meta = ['Under review at ' + the2, r.journal, when2 ? ', submitted ' + when2 : ''];
-        } else if (r.status === 'Revise and resubmit') {
+        if (r.status === 'Revise and resubmit' && r.journal) {
           meta = ['Revise and resubmit, ', r.journal, ''];
-        } else if (r.status === 'Forthcoming') {
+        } else if (r.status === 'Forthcoming' && r.journal) {
           meta = ['', r.journal, ', forthcoming'];
         }
         if (meta) {
@@ -1239,7 +1290,17 @@
         var list = box && box.querySelector('.ledger');
         if (!list) return;
         var mine = rows.filter(function (r) { return r.sec === pair[1]; });
-        list.replaceChildren.apply(list, mine.map(rowEl));
+        var kids = mine.map(rowEl);
+        if (pair[1] === 'wp') {
+          // 대표작(_cv_entries.json 의 featured, 적힌 순서)은 앞 묶음, 나머지는 뒤 묶음, 한쪽이 비면 묶음 이름 없이 한 목록
+          var first = mine.filter(function (r) { return feat.indexOf(r.id) >= 0; })
+            .sort(function (a, b) { return feat.indexOf(a.id) - feat.indexOf(b.id); });
+          var rest = mine.filter(function (r) { return feat.indexOf(r.id) < 0; });
+          if (first.length && rest.length) {
+            kids = [el('p', 'group', GROUPS[0])].concat(first.map(rowEl), [el('p', 'group', GROUPS[1])], rest.map(rowEl));
+          }
+        }
+        list.replaceChildren.apply(list, kids);
         var count = box.querySelector('h2 .count');
         if (count) count.textContent = String(mine.length);
         if (pair[1] === 'wip') {

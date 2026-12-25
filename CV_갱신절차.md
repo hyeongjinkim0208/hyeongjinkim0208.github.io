@@ -11,6 +11,7 @@
 - 표시 바깥(문서 머리 부분, meta 설명, 끝 태그)은 저장소에서만 관리한다
 - Working Papers 절과 Work in Progress 절은 논문 상태 기록 `Dropbox/Research/working/_paper_status.json`(Research milestone 상황판이 읽는 파일)에서 `tools/build_working_papers.py` 로 만든다, 두 절은 손으로 고치지 않는다(7절)
 - CV 쪽 반영 기록과 CV 표기 덮어쓰기는 `Dropbox/Research/working/_cv_entries.json` 에 둔다, 상태 파일은 여러 세션이 함께 고치므로 CV 작업에서는 읽기만 한다
+- PDF 판은 페이지 왼쪽의 Download CV (PDF) 단추가 가리키는 파일이다(GitHub Release `cv-pdf` 의 `Hyeongjin_Kim_CV.pdf`), 손으로 만들지 않고 저장소 Actions 가 index.html 이 바뀔 때마다 다시 찍어 바꿔 끼운다(9절)
 
 ## 2. 고치기 전 확인
 
@@ -34,14 +35,19 @@
 - MRTC 발간물의 국문 원제는 연구원 누리집 발간물 상세 화면의 제목에 맞춘다, 띄어쓰기도 그대로 옮기고 부제 앞에만 쌍점을 둔다, 새 발간물을 올릴 때는 상세 화면에서 발간번호, 제목, 저자를 한 번에 확인한다, 원제의 낱말이 바뀌어 뜻이 달라지면 영문 제목도 같이 고친다
 - Policy Research Reports 의 저자 표시는 HJ 의 역할에 따라 셋으로 적는다: HJ 가 연구책임(PM, 1저자)이고 공동 저자가 있으면 "with 이름"으로 공동 저자를 적고, HJ 단독이면 아무 표시도 하지 않으며, HJ 가 공동연구진으로 참여한 과제에만 co-authored 를 붙인다, 역할과 공동 저자는 발간된 것은 누리집 상세 화면의 저자(책임, 공동), 발간 전인 것은 평가본 원고 표지(수탁 과제는 제출문)의 연구책임자와 공동연구자로 확인한다, 발간 전 과제의 국문 원제와 영문 제목도 평가본 표지와 영문 인용 표기(Citation)를 따른다, 착수 단계 계획서는 최종 연구진과 다를 수 있어 쓰지 않는다, 연구보조원과 조사수행기관은 적지 않고, 영문 이름은 평가본 표지의 표기를 쓰며 표기가 없으면 본인이 쓰는 표기를 확인해 적는다
 - Journal Articles 와 Policy Research Reports 절 머리에는 설명 글을 두지 않는다(HJ 결정 2026-11-24)
+- Working Papers 의 학술지 이름은 수정 요청(Revise and resubmit)부터 적는다, Submitted 와 Under review 는 연도 칸의 상태만 보이고 학술지 이름과 투고 연월은 적지 않는다(HJ 결정 2026-12-25)
+- Working Papers 는 대표작을 앞 묶음(Selected)에, 나머지를 뒤 묶음(Other working papers)에 둔다, 대표작은 _cv_entries.json 의 featured 에 보일 순서대로 적고 요약은 붙이지 않는다(HJ 결정 2026-12-25, 지금은 park, thresholds, zone_cross), 절 머리에는 초고를 요청하면 보내 준다는 안내 한 줄을 둔다, 원고 PDF 링크는 두지 않는다(HJ 가 올리기로 정하면 그때 더함)
+- 공저 원고의 저자 줄은 "with 이름" 꼴로 이름을 다 적는다(with Junyoung So, Chung Choe, and Heonjae Song), 머리글자로 줄이지 않는다
+- DOI 가 없는 국내 학술지 논문은 doi 줄 자리에 KCI 논문 화면 주소를 "KCI ART…" 로 적는다(재정학연구 18(1), 한국경제연구 41(3)), DOI 는 게재본 첫 쪽이나 학술지 화면에서 확인한 값만 쓴다
+- 왼쪽 연락처 아래에는 PDF 판 단추와 ORCID(0009-0001-0714-5371) 단추를 둔다
 - Working Papers 와 Work in Progress 의 제목은 Title Case 로 적고, 학술지가 붙이는 접두어(JUE Insight: 등)와 국문 메모는 뺀다, 원고 제목이 다른 꼴이면 _cv_entries.json 의 overrides 에 CV 표기를 적는다, 가제인 원고는 내부 약칭이 아니라 주제가 드러나는 짧은 제목을 같은 자리에 적는다(Work in Progress 절 머리에 제목이 잠정이라는 안내가 있음)
 
 ## 4. 논문 상태가 바뀔 때
 
 - 아래 사건이 생기면 상태 파일의 그 원고 줄을 먼저 고친다(원고 폴더 세션의 CLAUDE.md 규칙), Working Papers 절과 Work in Progress 절은 거기서 자동으로 따라온다
   - 제목 확정이나 변경 → title(CV 표기가 다르면 _cv_entries.json 의 overrides 에 그 원고의 title)
-  - 투고 → stage review, submitted_on, target_journal, 연도 칸은 Submitted, 설명은 "Submitted to (the) *학술지명*, 월 연도"
-  - 심사 시작(데스크 통과) → stage 는 review 그대로 두고 events 에 그 학술지의 "심사 시작" 줄(날짜, 저널)을 더한다, 연도 칸은 Under review, 설명은 "Under review at (the) *학술지명*, submitted 월 연도"
+  - 투고 → stage review, submitted_on, target_journal, 연도 칸은 Submitted, 설명 줄은 없다(학술지 이름과 투고 연월은 CV 에 보이지 않음, 3절)
+  - 심사 시작(데스크 통과) → stage 는 review 그대로 두고 events 에 그 학술지의 "심사 시작" 줄(날짜, 저널)을 더한다, 연도 칸은 Under review, 설명 줄은 없다
   - 수정 요청 → stage rr, 설명은 "Revise and resubmit, *학술지명*"
   - 채택 → stage accepted, 설명은 "*학술지명*, forthcoming"
   - 게재 → stage published, 스크립트가 Working Papers 에서 빼고 알려 주면 Journal Articles 로 손으로 옮기고 권, 호, 쪽수, DOI를 넣는다
@@ -52,12 +58,13 @@
 
 ## 5. 반영 순서
 
-- Working Papers 나 Work in Progress 가 바뀔 때: 할 일이 없다, 상태 파일만 고치면 GitHub 자동 반영이 10–20분 안에 공개 페이지를 고치고, 원본 페이지는 Claude 안에서 열 때 Dropbox 에서 바로 다시 그린다(7절), 급하면 GitHub 저장소 Actions 탭의 Sync Working Papers 에서 Run workflow 를 누른다
+- Working Papers 나 Work in Progress 가 바뀔 때: 할 일이 없다, 상태 파일만 고치면 GitHub 자동 반영이 다음에 돌 때 공개 페이지를 고치고(예약은 10분마다이나 실제로는 몇 시간에 한 번, 7절), 원본 페이지는 Claude 안에서 열 때 Dropbox 에서 바로 다시 그린다, 급하면 GitHub 저장소 Actions 탭의 Sync Working Papers 에서 Run workflow 를 누른다
 - 다른 절이 바뀔 때: 원본 페이지를 고쳐 다시 게시하고, 게시한 본문 파일로 `python3 tools/sync_body.py <본문 파일>` 을 실행해 index.html 표시 사이를 교체한다, 이때 Working Papers 절과 Work in Progress 절은 index.html 에 있던 것을 그대로 두고 "Last updated" 는 늦은 달을 쓴다
 - 원본 페이지를 다시 게시할 때는 capabilities 를 빼고 게시해 Dropbox 읽기 설정(mcp: Dropbox fetch)을 그대로 둔다
 - `git diff` 로 의도한 줄만 바뀌었는지 확인한다
 - 바뀐 내용을 한 줄로 적어 main에 커밋하고 push한다
 - 1–2분 뒤 공개 주소에서 바뀐 항목이 보이는지 확인한다
+- index.html 을 올리면 Actions 의 Build CV PDF 가 PDF 판을 다시 찍는다(9절), Actions 탭에서 초록 표시를 확인한다
 
 ## 6. 마무리 확인
 
@@ -68,20 +75,24 @@
 ## 7. Research milestone 연계
 
 - 상태 파일의 원고 줄은 title, authors, stage, target_journal, submitted_on, milestones, events 와 `cv` 칸(hide, title, authors, journal)을 가진다, 원고 폴더 세션이 고치는 값이다
+- overrides 에 적은 원고는 상태 파일의 cv 칸을 통째로 갈음한다(칸별로 합치지 않음), cv 칸에 있던 값 가운데 계속 쓸 것은 overrides 에도 적는다
 - 등재 판정(2026-11-21): 먼저 hide 가 true 면 올리지 않는다, stage 가 review, rr, accepted 이거나 통합본이 done 이거나 events 에 투고 줄이 있으면 Working Papers(한 번 투고한 원고는 재구성으로 통합본이 partial 로 돌아가도 내리지 않는다), 그 밖의 원고는 모두 Work in Progress(설계 단계와 저자 미정 포함, 같은 날 오전 HJ 결정으로 설계 확정과 저자 조건을 없앰), cv.list 는 true 든 false 든 쓰지 않는다
 - 등재 규칙의 글은 이 문서 4절과 7절에만 둔다, _cv_entries.json 의 _readme 에는 옮겨 적지 않고 이 문서를 가리키게 한다(규칙이 바뀔 때 고칠 곳을 줄임)
 - Work in Progress 에 올릴 원고가 없으면 스크립트가 그 절과 목차 줄에 hidden 을 붙여 감춘다, 목차 번호는 CSS 카운터라 감춘 줄을 건너뛴다
-- `_cv_entries.json` 은 CV 쪽 기록이다: `overrides`(원고별 CV 표기와 hide, 있으면 상태 파일의 cv 칸 대신 씀), `synced`(CV 에 올린 제목, 상태, 학술지, 날짜, 스크립트가 적음), `changelog`
+- `_cv_entries.json` 은 CV 쪽 기록이다: `overrides`(원고별 CV 표기와 hide, 있으면 상태 파일의 cv 칸 대신 씀), `featured`(Working Papers 맨 앞 Selected 묶음에 둘 대표작의 paper_id 목록, 적힌 순서대로 보임), `synced`(CV 에 올린 제목, 상태, 학술지, 날짜, 스크립트가 적음), `changelog`
+- 대표작 묶음: featured 에 적힌 원고 가운데 Working Papers 에 있는 것만 Selected 묶음에 오르고 나머지는 Other working papers 묶음에 7절의 순서 규칙대로 선다, featured 가 비었거나 Working Papers 의 원고가 모두 대표작이거나 하나도 아니면 묶음 이름 없이 한 목록으로 보인다, 대표작이 게재돼 Journal Articles 로 옮겨 가면 featured 에서 지운다
 - 상태 파일의 cv.synced 는 2026-10-24 판의 흔적이다, _cv_entries.json 이 있으면 쓰지 않는다
-- 상황판(Research milestone)은 상태 파일과 overrides 로 CV 에 나올 값을 계산해 synced 와 비교하고, 다르면 논문별 현황 표의 CV 열에 "갱신 필요"를 보인다, 자동 반영이 돌면 10–20분 안에 사라지고, 한 시간 넘게 남아 있으면 자동 반영이 멈춘 것이다
-- GitHub 자동 반영: `.github/workflows/sync-working-papers.yml` 이 10분마다 `tools/dropbox_sync.py` 를 돌린다, Dropbox API 로 두 파일을 받아 스크립트를 돌리고, index.html 이 바뀌면 커밋해 push 하고, synced 가 바뀌면 Dropbox 의 옛 판을 `_bak/_cv_entries_YYMMDD_v<n>.json` 으로 복사한 뒤 덮어쓴다(받은 뒤 누가 고쳤으면 덮어쓰지 않고 다음 회차에 다시 함)
+- 상황판(Research milestone)은 상태 파일과 overrides 로 CV 에 나올 값을 계산해 synced 와 비교하고, 다르면 논문별 현황 표의 CV 열에 "갱신 필요"를 보인다, 자동 반영이 한 번 돌면 사라진다, 예약은 10분마다이지만 GitHub 이 실제로는 몇 시간에 한 번만 돌리므로(2026-12-25 실행 기록 확인, 간격 4–7시간) 몇 시간 남아 있는 것은 정상이다, 하루 넘게 남아 있으면 Actions 탭에서 실패나 멈춤을 확인한다
+- GitHub 자동 반영: `.github/workflows/sync-working-papers.yml` 이 예약(10분마다로 적었으나 실제로는 몇 시간에 한 번)에 따라 `tools/dropbox_sync.py` 를 돌린다, Dropbox API 로 두 파일을 받아 스크립트를 돌리고, index.html 이 바뀌면 커밋해 push 하고, synced 가 바뀌면 Dropbox 의 옛 판을 `_bak/_cv_entries_YYMMDD_v<n>.json` 으로 복사한 뒤 덮어쓴다(받은 뒤 누가 고쳤으면 덮어쓰지 않고 다음 회차에 다시 함), 마지막 단계에서 PDF 판을 맞춘다(9절)
+- overrides 나 featured 를 손으로 고칠 때는 규칙 폴더 dropbox_작업규칙.md 대로 그날 첫 수정 전에 `_bak/_cv_entries_YYMMDD.json` 사본을 한 번 남기고 제자리에서 고친다, 고친 뒤 스크립트를 한 번 돌려 synced 까지 맞추거나 자동 반영을 기다린다
 - 자동 반영에 쓰는 열쇠는 저장소 Settings → Secrets and variables → Actions 의 DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN 이다, Dropbox 앱 이름은 hj-cv-sync
 - 자동 반영이 실패하면 GitHub 이 메일로 알린다, 저장소에 60일 동안 커밋이 없으면 GitHub 이 예약 실행을 멈추므로 그런 메일이 오면 Actions 탭에서 다시 켠다
 - 원본 페이지(artifact)의 Working Papers 절과 Work in Progress 절은 Claude 안에서 열면 Dropbox 의 두 파일을 읽어 같은 규칙으로 다시 그린다, 처음 열 때 Dropbox 사용을 묻는다, Claude 밖이나 공개 페이지에서는 저장된 정적 목록을 보인다
 - 스크립트 사용법: `--check` 는 고치지 않고 갱신이 필요한 줄만 보여 준다, `--status <경로>` 와 `--entries <경로>` 로 두 파일 위치를 바꾼다(기본 ~/Dropbox/Research/working/), `--html <파일>` 로 원본 페이지 본문 파일도 함께 고친다, `--no-mark` 는 HTML 만 고친다, `--today` 로 날짜를 정한다
-- 순서 규칙: Working Papers 는 Forthcoming → Revise and resubmit → Under review → Submitted(둘 다 투고일 늦은 것부터) → Draft, Draft 와 Work in Progress 안에서는 stage 순(투고 준비 → 집필 → 분석 → 설계, 같으면 상태 파일 순서)
+- 순서 규칙: Working Papers 는 Forthcoming → Revise and resubmit → Under review → Submitted(둘 다 투고일 늦은 것부터) → Draft, Draft 와 Work in Progress 안에서는 stage 순(투고 준비 → 집필 → 분석 → 설계, 같으면 상태 파일 순서), 대표작 묶음 안에서는 featured 에 적힌 순서
 - 등재 판정과 Under review 판정은 스크립트(placement, under_review), 원본 페이지와 index.html 의 실시간 스크립트(place, underReview), 상황판의 CV 열(cv_sync)이 같은 규칙으로 한다(Under review 는 stage review, events 의 event 나 note 에 "심사 시작" 또는 "under review", 저널명이 target_journal 과 같고 날짜가 submitted_on 이후), 셋 중 하나만 고치면 CV 열에 갱신 필요가 계속 남는다
-- 학술지 이름 앞의 "the" 는 Journal of, Review of, Annals of, Quarterly Journal, International Journal 로 시작할 때만 붙인다
+- 화면에 보이는 꼴(설명 줄, 대표작 묶음, 절 머리 안내)은 스크립트(entry, render)와 실시간 스크립트(rowEl, render) 두 곳에 같은 규칙으로 있다, 하나만 고치면 공개 페이지와 Claude 안의 원본 페이지가 달라진다
+- Submitted 와 Under review 의 학술지 이름과 투고일은 화면에만 보이지 않고 상태 파일과 synced 에는 그대로 있다, 그래서 상황판 CV 열의 비교(제목, 상태, 학술지)는 표기 규칙이 바뀌어도 그대로다
 - 데스크 리젝 뒤 다른 학술지로 옮기면 상태 파일의 target_journal 과 submitted_on 만 고치면 된다, overrides 에 옛 학술지가 남아 있으면 지운다
 
 ## 8. 탭 구성
@@ -95,6 +106,16 @@
 - 인쇄할 때와 스크립트가 돌지 않는 화면에서는 탭과 관계없이 모든 절이 보인다
 - 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다
 - Other 탭은 Other Research Projects 절을 담는다, 지금 경력에서 비중이 낮은 내용이라 Projects 대신 Other 로 부른다(HJ 결정 2026-12-25)
+
+## 9. PDF 판
+
+- 파일은 GitHub Release `cv-pdf` 의 `Hyeongjin_Kim_CV.pdf` 이고 주소는 https://github.com/hyeongjinkim0208/hyeongjinkim0208.github.io/releases/download/cv-pdf/Hyeongjin_Kim_CV.pdf 이다, 페이지 왼쪽의 Download CV (PDF) 단추가 이 주소를 가리킨다(원본 페이지 안에서는 인쇄와 내려받기가 막혀 있어 같은 단추가 공개 판 PDF 를 새 창으로 연다)
+- PDF 는 git 에 넣지 않는다(.gitignore), Working Papers 가 바뀔 때마다 다시 찍히므로 한 번에 0.5MB 남짓이라 저장소에 쌓으면 해마다 수백 MB 까지 늘 수 있다, Release 의 파일을 바꿔 끼우는 방식이라 주소는 늘 같다
+- 꼴은 index.html 의 `@page` 와 `@media print` 가 정한다: A4, 한 단, 0.78 배율, 탭과 관계없이 모든 절을 페이지 순서대로, 화면이 어두운 색이어도 밝은 색, 탭 줄과 Copy 단추와 링크 단추는 감추고 이름 아래에 누리집 주소와 ORCID 한 줄을 보인다, 줄 하나(.row)는 쪽 사이에서 갈라지지 않는다, 브라우저에서 바로 인쇄해도 같은 꼴이다
+- 찍기는 `tools/build_pdf.py`(Playwright 로 Chrome 을 띄워 인쇄, 쪽 아래에 이름과 쪽 번호)가 하고, 누리집 글꼴이 다 내려오지 않으면 실패로 끝낸다
+- 올리기는 `tools/publish_pdf.sh` 가 한다: index.html 의 지문(sha256)이 Release 의 `source.sha256` 과 같으면 아무것도 하지 않고, 다르면 다시 찍어 두 파일을 바꿔 끼운다, Release 가 없으면 만든다
+- 도는 때: index.html 이나 두 스크립트가 main 에 올라올 때(`.github/workflows/build-pdf.yml`), Working Papers 자동 반영의 마지막 단계(Actions 가 한 push 는 다른 워크플로를 깨우지 않아 따로 부름), Actions 탭 Build CV PDF 의 Run workflow
+- 절을 더하거나 꼴을 바꾼 뒤에는 PDF 를 내려받아 쪽 나눔과 글꼴을 한 번 본다, 컴퓨터에서 미리 찍어 보려면 `pip install playwright` 뒤 `python3 tools/build_pdf.py`(글꼴을 깔아 두고 찍을 때는 `--local-fonts`)
 
 ## 수정 이력
 
@@ -117,3 +138,5 @@
 - 2026-12-25(세 번째): 본문을 네 탭(About, Research, Policy Reports, Other)으로 나눔(HJ 선택, 휴대폰에서 약 20화면이던 길이가 탭마다 4–7화면), 왼쪽 Contents 목록을 없애고 본문 위에 탭 줄과 탭 안 바로가기를 둠, 8절(탭 구성)을 더함, tools 의 두 스크립트는 고치지 않음(apply_html 을 사본에 돌려 확인)
 - 2026-12-25(네 번째): 좁은 화면(휴대폰)에서 탭 줄을 페이지 맨 위로 올리고 이름, 연락처, Last updated 는 About 탭에서만 보이게 함(HJ 결정), 넓은 화면은 그대로, 8절에 기준을 더함
 - 2026-12-25(다섯 번째): Claude 앱처럼 화면 위 표시줄 아래까지 페이지가 그려지는 곳에서, 고정된 탭 줄 위 틈으로 본문 글자가 비쳐 보이던 것을 가림(`.tabbar::before`, HJ 가 휴대폰 화면으로 알려 줌)
+- 2026-12-25(여섯 번째): CV 검토 뒤 HJ 결정으로 고침, (1) Working Papers 의 학술지 이름은 수정 요청부터 보이고 Submitted 와 Under review 는 연도 칸의 상태만 보임(투고 연월도 뺌), (2) 대표작 세 편(park, thresholds, zone_cross)을 Selected 묶음으로 앞에 두고 요약은 붙이지 않음, 절 머리에 초고 요청 안내를 둠, (3) _cv_entries.json 의 overrides 에 reallocation, manuprotection 의 Title Case 제목과 fireworks_rct 의 가제, lp 의 저자 표기(이름을 다 적음)를 더하고 featured 를 새로 둠, (4) DOI 가 없던 학술지 논문 세 편에 링크를 더함(한국스포츠산업경영학회지는 게재본 첫 쪽의 DOI, 재정학연구와 한국경제연구는 KCI 화면), (5) 왼쪽에 PDF 판 단추와 ORCID 단추를 더하고 PDF 판을 Actions 가 찍어 Release 에 올리게 함(9절), 인쇄 꼴을 A4 한 단으로 다듬음, (6) 자동 반영이 10분이 아니라 실제로는 4–7시간에 한 번 도는 것을 실행 기록으로 확인해 5절, 7절의 설명을 고침, 1절, 3절, 4절, 5절, 7절을 고치고 9절을 더함
+- 2026-12-25(여섯 번째, 대기): Presentations(연도별 묶음)와 Professional Service(심사 학술지, 토론, 자문 기관을 이름만) 두 절의 초안은 원본 페이지에만 있다(HJ 확인 전), 그동안 원본 페이지는 저장소 본문보다 두 절, TABS 표의 두 이름, #nav 의 두 줄이 많다, HJ 가 확인하면 같은 내용을 저장소에 넣고 8절에 탭 배치(Presentations 는 Research 탭, Service 는 About 탭)를 적는다

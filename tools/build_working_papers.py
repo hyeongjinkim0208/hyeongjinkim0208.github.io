@@ -14,15 +14,20 @@
     - Working Papers: stage 가 review, rr, accepted 이거나, 통합본이 done 이거나, events 에 투고 줄이 있는 원고(한 번 투고한 원고는 재구성 중이어도 내리지 않음)
     - Work in Progress: 위에 들지 않는 모든 원고(설계 단계와 저자 미정 포함, HJ 결정 2026-11-21 오전), 상태 파일에 줄이 있으면 오름
   - CV 표기 칸(hide, list, title, authors, journal)은 CV 반영 기록 파일의 overrides 에 그 원고가 있으면 그것, 없으면 상태 파일의 cv 칸을 씀
+    (overrides 의 한 원고는 상태 파일의 cv 칸을 통째로 갈음하므로, cv 칸에 있던 값 가운데 계속 쓸 것은 overrides 에도 적음)
     - hide 가 true 면 판정과 상관없이 올리지 않음(끄기 스위치)
     - list 는 이제 쓰지 않음(true 든 false 든 판정을 따름)
     - 제목은 표기 칸의 title 이 있으면 그것, 없으면 상태 파일의 title
   - 연도 칸: review → Submitted, rr → Revise and resubmit, accepted → Forthcoming, Working Papers 의 그 밖(투고 전 초고)은 Draft, Work in Progress 는 In progress
   - review 라도 events 에 그 학술지의 "심사 시작"(또는 under review) 줄이 투고일 이후로 있으면 Under review(데스크를 지나 심사에 들어간 것)
   - published 는 Working Papers 에서 빼고 Journal Articles 로 손으로 옮기라고 알림
-  - 설명 줄: Submitted 는 "Submitted to (the) <em>학술지</em>, 월 연도", Under review 는 "Under review at (the) <em>학술지</em>, submitted 월 연도", Revise and resubmit 와 Forthcoming 은 학술지만
-  - 학술지 이름은 cv.journal 이 있으면 그것, 없으면 target_journal 에서 괄호 이하를 뗀 것
+  - 설명 줄(2026-12-25, HJ 결정): 학술지 이름은 수정 요청부터 보임, Revise and resubmit 는 "Revise and resubmit, <em>학술지</em>", Forthcoming 은 "<em>학술지</em>, forthcoming",
+    Submitted 와 Under review 는 설명 줄 없이 연도 칸의 상태만 보임(학술지 이름도 투고 연월도 적지 않음)
+  - 학술지 이름은 cv.journal 이 있으면 그것, 없으면 target_journal 에서 괄호 이하를 뗀 것, 화면에 보이지 않는 Submitted 와 Under review 도 synced 에는 그대로 적음(상황판의 비교가 그 값을 씀)
   - Working Papers 순서: Forthcoming → Revise and resubmit → Under review → Submitted(둘 다 투고일 늦은 것부터) → Draft(stage 가 투고에 가까운 것부터, 같으면 파일 순서)
+  - 대표작(2026-12-25, HJ 결정): CV 반영 기록 파일의 featured 에 적힌 원고(paper_id 목록, 적힌 순서대로)는 Working Papers 맨 앞 "Selected" 묶음에 두고 나머지는 "Other working papers" 묶음에 위 순서로 둠,
+    featured 가 비었거나 Working Papers 에 해당 원고가 없거나 모두 해당하면 묶음 이름 없이 한 목록으로 보임, 요약은 붙이지 않음
+  - Working Papers 절 머리에는 초고를 요청하면 보내 준다는 안내 한 줄(WP_NOTE)을 둠
   - Work in Progress 순서: stage 가 투고에 가까운 것부터, 같으면 파일 순서, 올릴 원고가 없으면 절과 목차 줄에 hidden 을 붙여 감춤
   - 반영 기록은 CV 반영 기록 파일의 synced 에 원고마다 CV 에 올린 제목, 상태, 학술지, 날짜로 적고 changelog 에 한 줄 더함, 상황판이 이 값과 상태 파일을 비교해 갱신 필요를 표시함
   - 2026-10-29 부터 상태 파일은 읽기만 하고 고치지 않음(여러 세션이 함께 고치는 파일이라), 상태 파일의 cv.synced 는 반영 기록 파일이 없을 때만 비교에 씀
@@ -40,9 +45,9 @@ import sys
 STATUS_BY_STAGE = {"review": "Submitted", "rr": "Revise and resubmit", "accepted": "Forthcoming", "published": "Published"}
 STATUS_RANK = {"Forthcoming": 0, "Revise and resubmit": 1, "Under review": 2, "Submitted": 3, "Draft": 4, "In progress": 5}
 WITH_JOURNAL = ("Submitted", "Under review", "Revise and resubmit", "Forthcoming", "Published")
+SHOW_JOURNAL = ("Revise and resubmit", "Forthcoming")  # 화면에 학술지 이름을 보이는 상태(수정 요청부터)
 UNDER_REVIEW_WORDS = ("심사 시작", "under review")
 STAGE_RANK = {"ready": 0, "drafting": 1, "analysis": 2, "design": 3, "unknown": 4}
-THE_PREFIXES = ("Journal of", "Review of", "Annals of", "Quarterly Journal", "International Journal")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 SECTION_RE = re.compile(r'(<section class="section" id="working-papers">\n)(.*?)(\n      </section>)', re.S)
@@ -50,6 +55,9 @@ WIP_RE = re.compile(r'<section class="section" id="work-in-progress"(?: hidden)?
 NAV_WP_RE = re.compile(r'\n([ \t]*)<a href="#working-papers">.*?</a>')
 NAV_WIP_RE = re.compile(r'<a href="#work-in-progress"(?: hidden)?>')
 WIP_NOTE = "Projects in design, analysis, or drafting. Titles are tentative."
+WP_NOTE = 'Drafts are available upon request (<a href="mailto:hj.kim@mrtc.or.kr">hj.kim@mrtc.or.kr</a>).'
+GROUP_FEATURED = "Selected"
+GROUP_OTHER = "Other working papers"
 UPDATED_RE = re.compile(r'<p class="updated">Last updated [A-Z][a-z]+ \d{4}</p>')
 
 
@@ -111,14 +119,6 @@ def placement(p):
     return "wip", "In progress"
 
 
-def month_year(iso):
-    try:
-        d = dt.date.fromisoformat(iso)
-    except Exception:
-        return ""
-    return f"{MONTHS[d.month - 1]} {d.year}"
-
-
 def entry(p):
     cv = p.get("_cv") or {}
     title = (cv.get("title") or p["title"]).strip()
@@ -126,17 +126,10 @@ def entry(p):
     journal = journal_name(p) if status in WITH_JOURNAL else ""
     if status == "Submitted" and under_review(p, journal):
         status = "Under review"
-    meta = ""
-    the = "the " if journal.startswith(THE_PREFIXES) else ""
-    when = month_year(p.get("submitted_on", ""))
-    if status == "Submitted":
-        meta = f"Submitted to {the}<em>{html.escape(journal)}</em>" + (f", {when}" if when else "")
-    elif status == "Under review":
-        meta = f"Under review at {the}<em>{html.escape(journal)}</em>" + (f", submitted {when}" if when else "")
-    elif status == "Revise and resubmit":
-        meta = f"Revise and resubmit, <em>{html.escape(journal)}</em>"
-    elif status == "Forthcoming":
-        meta = f"<em>{html.escape(journal)}</em>, forthcoming"
+    meta = ""  # 설명 줄은 학술지 이름을 보이는 상태(SHOW_JOURNAL)에만 둠, Submitted 와 Under review 는 연도 칸의 상태만
+    if status in SHOW_JOURNAL and journal:
+        meta = (f"Revise and resubmit, <em>{html.escape(journal)}</em>" if status == "Revise and resubmit"
+                else f"<em>{html.escape(journal)}</em>, forthcoming")
     return {"paper_id": p["paper_id"], "section": section, "title": title, "status": status, "journal": journal, "meta": meta,
             "authors": (cv.get("authors") or "").strip(), "submitted_on": p.get("submitted_on") or "",
             "stage": p.get("stage", "unknown")}
@@ -165,10 +158,28 @@ def render_rows(entries):
     return "".join(r + "\n" for r in rows)
 
 
-def render(entries):
-    """Working Papers 절의 안쪽(h2 와 목록)"""
+def split_featured(entries, featured):
+    """(대표작 묶음, 나머지 묶음), 대표작은 featured 에 적힌 순서, 나머지는 들어온 순서 그대로"""
+    order = {pid: i for i, pid in enumerate(featured or [])}
+    first = sorted([e for e in entries if e["paper_id"] in order], key=lambda e: order[e["paper_id"]])
+    rest = [e for e in entries if e["paper_id"] not in order]
+    return first, rest
+
+
+def group_label(text):
+    return f'          <p class="group">{html.escape(text, quote=False)}</p>\n'
+
+
+def render(entries, featured=None):
+    """Working Papers 절의 안쪽(h2, 안내 줄, 목록), 대표작이 일부만 해당할 때 두 묶음으로 나눔"""
+    first, rest = split_featured(entries, featured)
+    if first and rest:
+        rows = group_label(GROUP_FEATURED) + render_rows(first) + group_label(GROUP_OTHER) + render_rows(rest)
+    else:
+        rows = render_rows(entries)
     return (f'        <h2>Working Papers <span class="count">{len(entries)}</span></h2>\n'
-            '        <div class="ledger">\n' + render_rows(entries) +
+            f'        <p class="note">{WP_NOTE}</p>\n'
+            '        <div class="ledger">\n' + rows +
             '        </div>')
 
 
@@ -241,6 +252,7 @@ def main():
     entries_path = pathlib.Path(args.entries).expanduser()
     ent = json.loads(entries_path.read_text(encoding="utf-8")) if entries_path.exists() else None
     overrides = (ent or {}).get("overrides") or {}
+    featured = [x for x in ((ent or {}).get("featured") or []) if isinstance(x, str)]
     synced = (ent or {}).get("synced") if ent is not None else None
     if synced is None and ent is not None:
         synced = {}
@@ -265,7 +277,8 @@ def main():
     for e in entries:
         flag = "갱신 필요" if e["_needs"] else "반영됨"
         where = {"wp": "Working Papers", "wip": "Work in Progress"}[e["section"]]
-        print(f"{flag:5s}  {e['paper_id']:15s}  {where:16s}  {e['status']:20s}  {e['title']}")
+        star = "*" if e["section"] == "wp" and e["paper_id"] in featured else " "
+        print(f"{flag:5s}  {e['paper_id']:15s} {star} {where:16s}  {e['status']:20s}  {e['title']}")
     for e in unlisted:
         print(f"목록 외  {e['paper_id']:15s}  {'':16s}  {'':20s}  {e['title']}")
     for e in published:
@@ -273,7 +286,7 @@ def main():
     if args.check:
         return
 
-    section = render(shown)
+    section = render(shown, featured)
     wip_section = render_wip(shown_wip)
     html_paths = [pathlib.Path(h) for h in args.html] if args.html else [pathlib.Path(__file__).resolve().parent.parent / "index.html"]
     changed = [str(h) for h in html_paths if apply_html(h, section, wip_section, bool(shown_wip), today)]

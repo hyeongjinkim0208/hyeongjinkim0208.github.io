@@ -1,0 +1,39 @@
+# CV 의 PDF 판(Hyeongjin_Kim_CV.pdf)을 다시 찍어 Release cv-pdf 에 올린다(CV_갱신절차.md 9절)
+# index.html 이나 찍는 스크립트가 main 에 올라오면 돌고, Actions 탭에서 "Run workflow" 로 바로 돌릴 수도 있다
+# Working Papers 자동 반영이 index.html 을 고칠 때는 이 워크플로가 돌지 않으므로(GitHub 은 Actions 가 한 push 로 다른 워크플로를 깨우지 않음)
+# sync-working-papers.yml 이 마지막 단계에서 같은 스크립트를 부른다
+name: Build CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tools/build_pdf.py
+      - tools/publish_pdf.sh
+      - .github/workflows/build-pdf.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: PDF 찍어 Release 에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash tools/publish_pdf.sh

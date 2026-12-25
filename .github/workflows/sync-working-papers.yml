@@ -1,5 +1,5 @@
 # Dropbox 의 논문 상태 기록(_paper_status.json)이 바뀌면 CV 의 Working Papers 절을 맞춘다
-# 10분마다 돌고, Actions 탭에서 "Run workflow" 로 바로 돌릴 수도 있다(CV_갱신절차.md 7절)
+# 10분마다 돌도록 예약돼 있으나 GitHub 이 실제로는 몇 시간에 한 번만 돌린다(2026-12-25 확인), 급하면 Actions 탭에서 "Run workflow"(CV_갱신절차.md 7절)
 name: Sync Working Papers
 
 on:
@@ -51,3 +51,11 @@ jobs:
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
         run: python3 tools/dropbox_sync.py push "$RUNNER_TEMP/cv"
+
+      # index.html 이 지난번 PDF 를 찍은 뒤 바뀌었으면 PDF 판을 다시 찍어 Release cv-pdf 에 올림(실패해도 위 단계의 결과는 그대로 둠)
+      - name: PDF 판 맞추기
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash tools/publish_pdf.sh
