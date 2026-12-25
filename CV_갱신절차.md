@@ -22,7 +22,7 @@
 
 ## 3. 표기 기준
 
-- About은 1인칭(I)으로 쓴다
+- About은 1인칭(I)으로 쓴다, 두 문단으로 쓴다(큰 글씨 머리 문단과 자료, 방법을 적는 한 문단, HJ 선택 2026-12-25), 직위와 학위는 왼쪽 이름 아래와 Appointments, Education 절에 있으므로 About 에 되풀이하지 않는다
 - 학위는 미국식으로 적는다(공학 학사는 B.S.)
 - 지도교수와 공저자 전봉걸은 "Bong Guel Chun"으로 적는다
 - 국문 발표물은 영문 제목을 먼저 쓰고 국문 원제를 아래에 병기한다
@@ -38,8 +38,12 @@
 - Working Papers 의 학술지 이름은 수정 요청(Revise and resubmit)부터 적는다, Submitted 와 Under review 는 연도 칸의 상태만 보이고 학술지 이름과 투고 연월은 적지 않는다(HJ 결정 2026-12-25)
 - Working Papers 는 대표작을 앞 묶음(Selected)에, 나머지를 뒤 묶음(Other working papers)에 둔다, 대표작은 _cv_entries.json 의 featured 에 보일 순서대로 적고 요약은 붙이지 않는다(HJ 결정 2026-12-25, 지금은 park, thresholds, zone_cross), 절 머리에는 초고를 요청하면 보내 준다는 안내 한 줄을 둔다, 원고 PDF 링크는 두지 않는다(HJ 가 올리기로 정하면 그때 더함)
 - 공저 원고의 저자 줄은 "with 이름" 꼴로 이름을 다 적는다(with Junyoung So, Chung Choe, and Heonjae Song), 머리글자로 줄이지 않는다
-- DOI 가 없는 국내 학술지 논문은 doi 줄 자리에 KCI 논문 화면 주소를 "KCI ART…" 로 적는다(재정학연구 18(1), 한국경제연구 41(3)), DOI 는 게재본 첫 쪽이나 학술지 화면에서 확인한 값만 쓴다
+- DOI 가 없는 국내 학술지 논문은 doi 줄 자리에 KCI 논문 화면 주소를 "KCI ART…" 로 적는다(재정학연구 18(1)), DOI 는 게재본 첫 쪽이나 학술지 화면에서 확인한 값만 쓴다
+- 학술지 논문의 국문 원제와 영문 학술지 이름은 게재본 첫 쪽에 맞춘다(한국경제연구는 Journal of Korean Economic Studies, 원제의 조사 하나도 게재본대로)
 - 왼쪽 연락처 아래에는 PDF 판 단추와 ORCID(0009-0001-0714-5371) 단추를 둔다
+- Presentations 절은 연도별 한 줄에 행사 이름만 적는다, 발표 제목, 날짜, 장소는 적지 않는다(HJ 결정 2026-12-25, 목록이 길어지지 않게), 한 해 안에서는 학회를 앞에 두고 포럼과 세미나를 뒤에 둔다
+- Presentations 에는 프로그램, 결과보고, 주최 쪽 메일에서 HJ 가 발표자로 확인된 행사만 올린다(공동 발표 포함), 토론만 맡은 행사는 Professional Service 의 Discussant 에 적고, 비공개 토론회와 원내 전문가 토론회는 올리지 않는다
+- Professional Service 절은 심사한 학술지(Referee), 토론을 맡은 학회(Discussant), 자문한 기관(Advisory)을 이름만 적는다, 세부 내용과 연도는 적지 않는다(HJ 결정 2026-12-25), Advisory 에는 심사위원, 평가위원, 면접위원으로 참여한 기관도 넣는다
 - Working Papers 와 Work in Progress 의 제목은 Title Case 로 적고, 학술지가 붙이는 접두어(JUE Insight: 등)와 국문 메모는 뺀다, 원고 제목이 다른 꼴이면 _cv_entries.json 의 overrides 에 CV 표기를 적는다, 가제인 원고는 내부 약칭이 아니라 주제가 드러나는 짧은 제목을 같은 자리에 적는다(Work in Progress 절 머리에 제목이 잠정이라는 안내가 있음)
 
 ## 4. 논문 상태가 바뀔 때
@@ -97,14 +101,15 @@
 
 ## 8. 탭 구성
 
-- 본문은 네 탭으로 나뉘고 한 번에 한 탭의 절만 보인다(HJ 선택 2026-12-25, 페이지가 길어 스크롤이 많다는 이유): About(about, appointments, education, honors), Research(publications, working-papers, work-in-progress), Policy Reports(reports, books), Other(projects)
+- 본문은 네 탭으로 나뉘고 한 번에 한 탭의 절만 보인다(HJ 선택 2026-12-25, 페이지가 길어 스크롤이 많다는 이유): About(about, appointments, education, honors, service), Research(publications, working-papers, work-in-progress, presentations), Policy Reports(reports, books), Other(projects)
+- 본문 안에서 Presentations 절은 Books 다음, Professional Service 절은 Honors 다음에 있다, 그래서 모든 절이 페이지 순서대로 나오는 PDF 판에서는 발표가 보고서와 책 뒤, 수상 앞에 온다
 - 어느 절이 어느 탭에 드는지는 `<main>` 첫머리 스크립트의 TABS 표 한 곳에서만 정한다, 절을 더하거나 옮기면 그 표와 바로 아래 `#nav` 줄(탭 안 바로가기)만 고친다
 - 탭 줄(`#tabs`)과 탭 안 바로가기(`#nav`)는 `<main>` 맨 위 `nav.tabbar` 에 있고 스크롤해도 화면 위에 붙는다, 절이 하나뿐인 탭에서는 바로가기 줄이 보이지 않는다, 예전에 왼쪽에 있던 Contents 목록은 없앴다
 - `#nav` 의 Working Papers 와 Work in Progress 줄은 `<a href="#working-papers">`, `<a href="#work-in-progress">` 꼴 그대로 둔다, 속성을 더하면 tools/build_working_papers.py 와 tools/sync_body.py 가 줄을 찾지 못해 Work in Progress 줄을 하나 더 만든다, 두 절의 `<section ...>` 여는 줄과 들여쓰기도 그대로 둔다
 - 한 단으로 보이는 좁은 화면(880px 이하, 휴대폰)에서는 탭 줄이 페이지 맨 위에 오고, 이름과 연락처, Last updated 는 About 탭에서만 보인다(HJ 결정 2026-12-25, 탭이 연락처 아래에 있어 처음 화면에서 잘 보이지 않았음), 넓은 화면은 왼쪽에 이름과 연락처, 오른쪽 본문 위에 탭 줄 그대로다, 좁은 화면에서는 `.rail` 과 `.main` 이 display: contents 라 그 안의 묶음이 한 줄로 늘어서고 탭 줄만 order 로 앞에 온다
 - 주소 끝에 탭 이름(#about, #research, #policy, #other)이나 절 이름(#working-papers 등)을 붙이면 그 탭과 절이 바로 열린다
 - 인쇄할 때와 스크립트가 돌지 않는 화면에서는 탭과 관계없이 모든 절이 보인다
-- 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다
+- 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다, Presentations 절은 Talks, Professional Service 절은 Service 로 줄여 적는다(휴대폰에서 바로가기가 한 줄에 다 들어가게)
 - Other 탭은 Other Research Projects 절을 담는다, 지금 경력에서 비중이 낮은 내용이라 Projects 대신 Other 로 부른다(HJ 결정 2026-12-25)
 
 ## 9. PDF 판
@@ -139,4 +144,4 @@
 - 2026-12-25(네 번째): 좁은 화면(휴대폰)에서 탭 줄을 페이지 맨 위로 올리고 이름, 연락처, Last updated 는 About 탭에서만 보이게 함(HJ 결정), 넓은 화면은 그대로, 8절에 기준을 더함
 - 2026-12-25(다섯 번째): Claude 앱처럼 화면 위 표시줄 아래까지 페이지가 그려지는 곳에서, 고정된 탭 줄 위 틈으로 본문 글자가 비쳐 보이던 것을 가림(`.tabbar::before`, HJ 가 휴대폰 화면으로 알려 줌)
 - 2026-12-25(여섯 번째): CV 검토 뒤 HJ 결정으로 고침, (1) Working Papers 의 학술지 이름은 수정 요청부터 보이고 Submitted 와 Under review 는 연도 칸의 상태만 보임(투고 연월도 뺌), (2) 대표작 세 편(park, thresholds, zone_cross)을 Selected 묶음으로 앞에 두고 요약은 붙이지 않음, 절 머리에 초고 요청 안내를 둠, (3) _cv_entries.json 의 overrides 에 reallocation, manuprotection 의 Title Case 제목과 fireworks_rct 의 가제, lp 의 저자 표기(이름을 다 적음)를 더하고 featured 를 새로 둠, (4) DOI 가 없던 학술지 논문 세 편에 링크를 더함(한국스포츠산업경영학회지는 게재본 첫 쪽의 DOI, 재정학연구와 한국경제연구는 KCI 화면), (5) 왼쪽에 PDF 판 단추와 ORCID 단추를 더하고 PDF 판을 Actions 가 찍어 Release 에 올리게 함(9절), 인쇄 꼴을 A4 한 단으로 다듬음, (6) 자동 반영이 10분이 아니라 실제로는 4–7시간에 한 번 도는 것을 실행 기록으로 확인해 5절, 7절의 설명을 고침, 1절, 3절, 4절, 5절, 7절을 고치고 9절을 더함
-- 2026-12-25(여섯 번째, 대기): Presentations(연도별 묶음)와 Professional Service(심사 학술지, 토론, 자문 기관을 이름만) 두 절의 초안은 원본 페이지에만 있다(HJ 확인 전), 그동안 원본 페이지는 저장소 본문보다 두 절, TABS 표의 두 이름, #nav 의 두 줄이 많다, HJ 가 확인하면 같은 내용을 저장소에 넣고 8절에 탭 배치(Presentations 는 Research 탭, Service 는 About 탭)를 적는다
+- 2026-12-25(일곱 번째): HJ 확인 뒤 Presentations 와 Professional Service 두 절을 공개 페이지에도 넣음(여섯 번째 수정 때는 원본 페이지에만 초안으로 두었음), (1) Presentations 는 2024–2026년 7건을 연도별 한 줄로 적음, 2026년은 경제학 공동학술대회, 한국재정학회 추계학술대회, 연세대 인구와 인재 연구원 공동 학술정책포럼, 임금경제분석센터 신설 기념 세미나, 2025년은 연세대 인구와 인재 연구원 공동 학술포럼, 2024년은 서울대 국가미래전략원 공동 포럼과 국립창원대 공동 정책포럼, 프로그램과 결과보고로 발표자를 확인했고 2025년 연세대 포럼과 2024년 서울대 포럼은 프로그램에 세 사람이 함께 발표자로 올라 있어 직접 발표 여부는 HJ 확인 대기, (2) 비공개 토론회 2건(2026-11-05 조선업 성과공유 토론회, 2026-11-23 글로벌 우수 인재 전문가 토론회)은 올리지 않음, 박사과정 때 발표는 Dropbox, 메일, 지원 서류에서 찾지 못해 비워 둠, (3) Professional Service 의 Advisory 에 National Tax Service 와 Gallup Korea 를 더함(HJ 요청), (4) About 을 두 문단으로 줄임(HJ 선택), (5) 한국경제연구 41(3) 논문을 게재본 첫 쪽에 맞춤(국문 원제 "온누리상품권의 소비촉진 효과와 활성화 방안 연구", 영문 학술지 이름 Journal of Korean Economic Studies, KCI 주소 대신 게재본의 DOI), (6) Outstanding Paper Award 는 정식 이름이라 그대로 둠(HJ 확인), 수상 논문은 운동경기부 논문과 연구개발특구 논문인데 어느 해가 어느 논문인지 확인되지 않아 적지 않음, 3절과 8절을 고침
