@@ -190,6 +190,10 @@
   .th-note { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.4; }
   .theme .th-row + .th-row, .theme .th-set + .th-row { margin-top: 12px; }
   #th-status { margin-top: 10px; }
+  /* With the panel open the left column can be taller than the window: it then scrolls in place */
+  @media (min-width: 881px) {
+    .rail:has(.theme[open]) { max-height: calc(100vh - 56px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 8px; }
+  }
 
   /* ---------- Tabs ---------- */
   /* One tab's sections show at a time; the script at the top of <main> says which section sits in which tab. */
@@ -1584,6 +1588,12 @@
       else if (b.hasAttribute('data-view')) view(b.getAttribute('data-view'));
       else if (b === saveBtn) save();
       else if (b === revertBtn) { var back = saved || baked; put(KEYS.map(function (k) { return back[k]; })); }
+    });
+
+    // 넓은 화면에서 판을 펴면 왼쪽 단이 그 자리에서 스크롤되므로 판 끝(Save 단추)까지 보이게 내려 준다
+    panel.addEventListener('toggle', function () {
+      var rail = panel.parentElement;
+      if (panel.open && rail && rail.scrollHeight > rail.clientHeight + 1) rail.scrollTop = rail.scrollHeight;
     });
 
     show();
