@@ -15,7 +15,7 @@
 </script>
 <!-- CV-BODY-START: 이 표시 사이는 원본 페이지 본문과 같게 유지 -->
 <title>Hyeongjin Kim</title>
-<meta name="claude:search" content="Curriculum vitae of Hyeongjin Kim, an applied microeconomist at the Migration Research and Training Centre (MRTC) in Korea. It lists his appointments, education, journal articles, working papers, policy research reports, honors and past research projects, with contact details in a side rail. A quiet academic resume page with serif headings on an off-white background; also an academic homepage or personal CV site.">
+<meta name="claude:search" content="Curriculum vitae of Hyeongjin Kim, an applied microeconomist at the Migration Research and Training Centre (MRTC) in Korea. Four tabs (About, Research, Policy Reports, Other) hold his profile and education, journal articles and working papers, policy research reports, and past research projects, with contact details in a side rail. A quiet academic resume page with serif headings on an off-white background; also an academic homepage or personal CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400&display=swap">
 <style>
@@ -159,28 +159,45 @@
   .copy:hover { background: var(--accent-soft); border-color: var(--accent); }
   .copy[data-done="1"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 
-  .nav { display: flex; flex-direction: column; gap: 2px; }
-  .nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
+  /* ---------- Tabs ---------- */
+  /* One tab's sections show at a time; the script at the top of <main> says which section sits in which tab. */
+  .tabbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    margin-bottom: -26px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+  }
+  .tabbar.stuck { border-bottom-color: var(--rule); }
+  .tabs, .nav { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar, .nav::-webkit-scrollbar { display: none; }
+  .tabs { gap: 30px; box-shadow: inset 0 -1px 0 var(--rule-strong); }
+  .tabs a {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
     color: var(--muted);
-    font-size: 15px;
-    padding: 5px 0 5px 12px;
-    border-left: 2px solid transparent;
+    padding: 16px 0 14px;
     text-decoration: none;
   }
-  .nav { counter-reset: nav; }
-  .nav a { counter-increment: nav; }
-  .nav a .n { font-family: var(--mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  .nav { gap: 22px; padding: 11px 0 13px; counter-reset: nav; }
+  .nav a { counter-increment: nav; font-size: 14.5px; white-space: nowrap; color: var(--muted); text-decoration: none; }
+  .nav a .n { margin-right: 7px; font-family: var(--mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
   .nav a .n::before { content: counter(nav, decimal-leading-zero); }
-  .nav a:hover { color: var(--ink); }
-  .nav a.active { color: var(--ink); border-left-color: var(--accent); }
+  .nav a:hover, .nav a.active { color: var(--ink); }
+  .nav a.active .n { color: var(--accent); }
+  .tabbar a:focus-visible { outline: none; color: var(--accent-ink); background: var(--accent-soft); }
   .updated { font-size: 13px; color: var(--faint); }
 
   /* ---------- Main ---------- */
   .main { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
-  .section { scroll-margin-top: 24px; }
+  .section { scroll-margin-top: calc(var(--bar-h, 92px) + 18px); }
   .section h2 {
     font-family: var(--display);
     font-size: 27px;
@@ -272,17 +289,26 @@
     .rail { position: static; gap: 22px; min-width: 0; }
     .rail > * { min-width: 0; }
     .name { font-size: 34px; }
-    .nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 6px; margin-inline: -4px; padding-inline: 4px; }
-    .nav a { border-left: 0; border: 1px solid var(--rule-strong); border-radius: 999px; padding: 6px 12px; white-space: nowrap; font-size: 14px; background: var(--surface); }
-    .nav a.active { border-color: var(--accent); background: var(--accent-soft); }
-    .nav a .n { display: none; }
     .main { gap: 44px; }
+    .tabbar { margin-bottom: -18px; }
   }
   @media (max-width: 520px) {
     .row { grid-template-columns: 1fr; row-gap: 4px; }
     .y { padding-top: 0; }
     .section h2 { font-size: 24px; }
     .prose .lede { font-size: 20px; }
+    .tabs { gap: 20px; }
+    .tabs a { font-size: 12px; letter-spacing: 0.08em; padding: 15px 0 13px; }
+    .nav { gap: 16px; padding: 10px 0 12px; }
+    .nav a { font-size: 13.5px; }
+    .nav a .n, .nav a .wide { display: none; }
+  }
+  @media (max-width: 380px) {
+    .tabs { gap: 14px; }
+    .tabs a { letter-spacing: 0.05em; }
+  }
+  @media print {
+    .tabbar, .copy { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
@@ -323,26 +349,63 @@
         </ul>
       </div>
 
-      <nav aria-label="Sections">
-        <p class="kicker">Contents</p>
-        <div class="nav" id="nav">
-          <a href="#about"><span class="n"></span>About</a>
-          <a href="#appointments"><span class="n"></span>Appointments</a>
-          <a href="#education"><span class="n"></span>Education</a>
-          <a href="#publications"><span class="n"></span>Journal Articles</a>
-          <a href="#working-papers"><span class="n"></span>Working Papers</a>
-          <a href="#work-in-progress"><span class="n"></span>Work in Progress</a>
-          <a href="#reports"><span class="n"></span>Policy Reports</a>
-          <a href="#books"><span class="n"></span>Books</a>
-          <a href="#honors"><span class="n"></span>Honors &amp; Grants</a>
-          <a href="#projects"><span class="n"></span>Research Projects</a>
-        </div>
-      </nav>
-
       <p class="updated">Last updated December 2026</p>
     </aside>
 
     <main class="main">
+
+      <script>
+        // 탭 구성: 어느 절이 어느 탭에 드는지는 여기서만 정한다(절을 더하거나 옮기면 이 표와 아래 #nav 줄만 고침)
+        // 주소 끝의 #이름은 탭(#research)이나 절(#working-papers)을 가리키고, 절이면 그 절이 든 탭을 먼저 연다
+        (function () {
+          var TABS = {
+            about: ['about', 'appointments', 'education', 'honors'],
+            research: ['publications', 'working-papers', 'work-in-progress'],
+            policy: ['reports', 'books'],
+            other: ['projects']
+          };
+          function tabOf(name) {
+            if (TABS[name]) return name;
+            for (var t in TABS) { if (TABS[t].indexOf(name) >= 0) return t; }
+            return null;
+          }
+          var css = '';
+          Object.keys(TABS).forEach(function (t) {
+            var ids = TABS[t], on = 'html[data-tab="' + t + '"] ';
+            css += on + '.main>.section' + ids.map(function (id) { return ':not(#' + id + ')'; }).join('') + '{display:none}';
+            css += on + '#nav a' + ids.map(function (id) { return ':not([href="#' + id + '"])'; }).join('') + '{display:none}';
+            if (ids.length < 2) css += on + '#nav{display:none}';
+          });
+          var style = document.createElement('style');
+          style.textContent = '@media screen{' + css + '}';
+          document.head.appendChild(style);
+          var start = null;
+          try { start = tabOf(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+          document.documentElement.setAttribute('data-tab', start || 'about');
+          window.cvTabs = { map: TABS, tabOf: tabOf };
+        })();
+      </script>
+
+      <nav class="tabbar" id="tabbar" aria-label="Sections">
+        <div class="tabs" id="tabs">
+          <a href="#about" data-tab="about">About</a>
+          <a href="#publications" data-tab="research">Research</a>
+          <a href="#reports" data-tab="policy">Policy Reports</a>
+          <a href="#projects" data-tab="other">Other</a>
+        </div>
+        <div class="nav" id="nav">
+          <a href="#about"><span class="n"></span>Overview</a>
+          <a href="#appointments"><span class="n"></span>Appointments</a>
+          <a href="#education"><span class="n"></span>Education</a>
+          <a href="#honors"><span class="n"></span>Honors<span class="wide"> &amp; Grants</span></a>
+          <a href="#publications"><span class="n"></span>Journal Articles</a>
+          <a href="#working-papers"><span class="n"></span>Working Papers</a>
+          <a href="#work-in-progress"><span class="n"></span>Work in Progress</a>
+          <a href="#reports"><span class="n"></span>Reports</a>
+          <a href="#books"><span class="n"></span>Books</a>
+          <a href="#projects"><span class="n"></span>Research Projects</a>
+        </div>
+      </nav>
 
       <section class="section" id="about">
         <h2>About</h2>
@@ -955,22 +1018,87 @@
       });
     });
 
-    // Highlight the section in view
+    // Tabs, and the links to the sections inside the open tab
+    var root = document.documentElement;
+    var cv = window.cvTabs;
+    var bar = document.getElementById('tabbar');
+    var main = document.querySelector('.main');
+    if (!cv || !bar || !main) return;
+    var tabLinks = Array.prototype.slice.call(document.querySelectorAll('#tabs a'));
     var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
     var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+
+    function hashName() {
+      try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+    }
+    function barTop() { return parseFloat(getComputedStyle(bar).top) || 0; }
+    function measure() { root.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
+    function mark(id) {
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+    }
+    function show(tab) {
+      root.setAttribute('data-tab', tab);
+      tabLinks.forEach(function (a) {
+        if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      mark(cv.map[tab][0]);
+      measure();
+    }
+    // After a tab change, bring the start of the tab under the bar; stay put when already above it
+    function toTop() {
+      var top = main.getBoundingClientRect().top + window.pageYOffset - barTop();
+      if (window.pageYOffset > top) {
+        try { window.scrollTo({ top: top, behavior: 'instant' }); } catch (e) { window.scrollTo(0, top); }
+      }
+    }
+    // A section further down its tab, named in the hash
+    function inner(tab, name) { return cv.map[tab].indexOf(name) > 0 ? document.getElementById(name) : null; }
+    function route() {
+      var name = hashName();
+      var tab = cv.tabOf(name);
+      if (!tab) return;
+      var moved = root.getAttribute('data-tab') !== tab;
+      show(tab);
+      var target = inner(tab, name);
+      if (target) { mark(name); if (moved) target.scrollIntoView(); }
+      else if (moved) toTop();
+    }
+
+    tabLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var tab = a.getAttribute('data-tab');
+        show(tab);
+        toTop();
+        try { history.replaceState(null, '', '#' + tab); } catch (err) {}
+      });
+    });
+    window.addEventListener('hashchange', route);
+
+    var first = root.getAttribute('data-tab');
+    show(cv.map[first] ? first : 'about');
+    if (inner(root.getAttribute('data-tab'), hashName())) mark(hashName());
+
+    // Highlight the section in view
     if ('IntersectionObserver' in window && sections.length) {
-      var current = null;
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) { current = en.target.id; }
-        });
-        if (!current) return;
-        links.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-        });
+        entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
       }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
       sections.forEach(function (s) { io.observe(s); });
     }
+
+    // A hairline under the bar while it is pinned to the top
+    var queued = false;
+    function pin() {
+      queued = false;
+      bar.classList.toggle('stuck', window.pageYOffset > 0 && bar.getBoundingClientRect().top <= barTop() + 0.5);
+    }
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(pin); }
+    }, { passive: true });
+    window.addEventListener('resize', function () { measure(); pin(); });
+    pin();
   })();
 </script>
 
