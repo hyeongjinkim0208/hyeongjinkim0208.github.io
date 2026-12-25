@@ -90,6 +90,7 @@
 - 어느 절이 어느 탭에 드는지는 `<main>` 첫머리 스크립트의 TABS 표 한 곳에서만 정한다, 절을 더하거나 옮기면 그 표와 바로 아래 `#nav` 줄(탭 안 바로가기)만 고친다
 - 탭 줄(`#tabs`)과 탭 안 바로가기(`#nav`)는 `<main>` 맨 위 `nav.tabbar` 에 있고 스크롤해도 화면 위에 붙는다, 절이 하나뿐인 탭에서는 바로가기 줄이 보이지 않는다, 예전에 왼쪽에 있던 Contents 목록은 없앴다
 - `#nav` 의 Working Papers 와 Work in Progress 줄은 `<a href="#working-papers">`, `<a href="#work-in-progress">` 꼴 그대로 둔다, 속성을 더하면 tools/build_working_papers.py 와 tools/sync_body.py 가 줄을 찾지 못해 Work in Progress 줄을 하나 더 만든다, 두 절의 `<section ...>` 여는 줄과 들여쓰기도 그대로 둔다
+- 한 단으로 보이는 좁은 화면(880px 이하, 휴대폰)에서는 탭 줄이 페이지 맨 위에 오고, 이름과 연락처, Last updated 는 About 탭에서만 보인다(HJ 결정 2026-12-25, 탭이 연락처 아래에 있어 처음 화면에서 잘 보이지 않았음), 넓은 화면은 왼쪽에 이름과 연락처, 오른쪽 본문 위에 탭 줄 그대로다, 좁은 화면에서는 `.rail` 과 `.main` 이 display: contents 라 그 안의 묶음이 한 줄로 늘어서고 탭 줄만 order 로 앞에 온다
 - 주소 끝에 탭 이름(#about, #research, #policy, #other)이나 절 이름(#working-papers 등)을 붙이면 그 탭과 절이 바로 열린다
 - 인쇄할 때와 스크립트가 돌지 않는 화면에서는 탭과 관계없이 모든 절이 보인다
 - 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다
@@ -114,3 +115,4 @@
 - 2026-12-25: 법무부 수탁 2건(외국인 유입 적정규모 산정 및 외국인 유입의 경제·사회적 영향 분석, 취업비자 임금요건 기준 연구)을 Forthcoming 에서 2026 으로 바꿈(HJ 요청), 발간본 제출문으로 제목과 연구진을 확인함(둘 다 2026. 11. 제출, 발간등록번호 11-1270000-100079-01, 11-1270000-100080-01), 임금요건의 국문 원제를 발간본 표지대로 "취업비자 임금요건 기준 연구"로 고치고 영문 제목도 A Study on Wage Requirement Standards for Work Visas 로 맞춤(HJ 결정), 2026년 묶음에서는 두 보고서를 브리프 앞에 두고 발간 전인 상생협약 과제는 Forthcoming 묶음 끝으로 올림
 - 2026-12-25(두 번째): Other Research Projects 의 개수 표시를 39에서 35로 고침(목록은 처음 올린 2026-09-28 부터 35건, HJ 확인), 본문 머리에 Claude 검색용 설명 줄(meta claude:search)을 더함
 - 2026-12-25(세 번째): 본문을 네 탭(About, Research, Policy Reports, Other)으로 나눔(HJ 선택, 휴대폰에서 약 20화면이던 길이가 탭마다 4–7화면), 왼쪽 Contents 목록을 없애고 본문 위에 탭 줄과 탭 안 바로가기를 둠, 8절(탭 구성)을 더함, tools 의 두 스크립트는 고치지 않음(apply_html 을 사본에 돌려 확인)
+- 2026-12-25(네 번째): 좁은 화면(휴대폰)에서 탭 줄을 페이지 맨 위로 올리고 이름, 연락처, Last updated 는 About 탭에서만 보이게 함(HJ 결정), 넓은 화면은 그대로, 8절에 기준을 더함

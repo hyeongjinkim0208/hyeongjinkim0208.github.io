@@ -284,13 +284,19 @@
     gap: 8px 24px;
   }
 
+  /* One column (phones): the tabs come first and stay on top; name, contact details and the update date show in the About tab only */
   @media (max-width: 880px) {
-    .grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .rail { position: static; gap: 22px; min-width: 0; }
-    .rail > * { min-width: 0; }
+    .page { padding-block-start: 6px; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .rail, .main { display: contents; }
+    .rail > * { min-width: 0; margin-bottom: 22px; }
+    .rail > .updated { margin-bottom: 36px; }
     .name { font-size: 34px; }
-    .main { gap: 44px; }
-    .tabbar { margin-bottom: -18px; }
+    .tabbar { order: -1; margin-bottom: 26px; }
+    .main > .section { margin-bottom: 44px; }
+  }
+  @media screen and (max-width: 880px) {
+    html[data-tab]:not([data-tab="about"]) .rail > * { display: none; }
   }
   @media (max-width: 520px) {
     .row { grid-template-columns: 1fr; row-gap: 4px; }
@@ -1022,8 +1028,7 @@
     var root = document.documentElement;
     var cv = window.cvTabs;
     var bar = document.getElementById('tabbar');
-    var main = document.querySelector('.main');
-    if (!cv || !bar || !main) return;
+    if (!cv || !bar) return;
     var tabLinks = Array.prototype.slice.call(document.querySelectorAll('#tabs a'));
     var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
     var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
@@ -1045,9 +1050,16 @@
       mark(cv.map[tab][0]);
       measure();
     }
+    // Where the bar rests when it is not pinned
+    function barHome() {
+      bar.style.position = 'static';
+      var y = bar.getBoundingClientRect().top + window.pageYOffset;
+      bar.style.position = '';
+      return y;
+    }
     // After a tab change, bring the start of the tab under the bar; stay put when already above it
     function toTop() {
-      var top = main.getBoundingClientRect().top + window.pageYOffset - barTop();
+      var top = barHome() - barTop();
       if (window.pageYOffset > top) {
         try { window.scrollTo({ top: top, behavior: 'instant' }); } catch (e) { window.scrollTo(0, top); }
       }
