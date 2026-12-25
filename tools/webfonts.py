@@ -7,8 +7,8 @@
 쓰는 곳: tools/check_page.py --local-fonts, tools/build_pdf.py --local-fonts
 
 규칙(CV_갱신절차.md 10절)
-  - 받는 꾸러미와 판은 index.html 이 가리키는 것과 같다: computer-modern, katex 는 jsDelivr 의 npm 주소가 가리키는 바로 그 npm 꾸러미이고,
-    나눔명조는 Google Fonts 가 주는 것과 같은 조각을 담은 @fontsource/nanum-myeongjo 이다
+  - 받는 꾸러미와 판은 index.html 이 가리키는 것과 같다: computer-modern, katex 는 jsDelivr 의 npm 주소가 가리키는 바로 그 npm 꾸러미다
+    (2026-12-25 에 페이지에서 한글을 모두 빼면서 나눔명조는 쓰지 않게 됨)
   - index.html 의 글꼴 판을 바꾸면 아래 PACKAGES 도 같이 고친다(tools/check_page.py 가 index.html 의 주소와 이 표가 맞는지 본다)
   - 받아 둔 글꼴은 git 에 넣지 않는다(.gitignore 의 tools/.webfonts/)
   - 물려 줄 때는 글꼴 주소만 받아 둔 파일로 답하고, 그 밖의 바깥 주소는 모두 끊는다(화면이 바깥에 닿지 않게)
@@ -22,10 +22,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "tools" / ".webfonts"
 NM = DIR / "node_modules"
-PACKAGES = {"computer-modern": "0.1.3", "katex": "0.16.22", "@fontsource/nanum-myeongjo": "5.3.1"}
+PACKAGES = {"computer-modern": "0.1.3", "katex": "0.16.22"}
 JSDELIVR = "https://cdn.jsdelivr.net/npm/"
-GOOGLE_CSS = "https://fonts.googleapis.com/css2?family=Nanum+Myeongjo"
-KO_FILES = "https://webfonts.invalid/nanum-myeongjo/files/"  # 받아 둔 나눔명조 조각을 가리키는 지어낸 주소, route() 만 답한다
 TYPES = {".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".css": "text/css"}
 
 
@@ -49,12 +47,6 @@ def install():
     return True
 
 
-def korean_css():
-    """Google Fonts 의 나눔명조 글꼴 선언과 같은 구실을 하는 선언(받아 둔 조각을 가리킴)."""
-    css = (NM / "@fontsource/nanum-myeongjo/400.css").read_text(encoding="utf-8")
-    return css.replace("url(./files/", f"url({KO_FILES}")
-
-
 def local_file(url):
     """글꼴 주소에 해당하는 받아 둔 파일(없으면 None)."""
     url = url.split("?")[0].split("#")[0]
@@ -63,9 +55,6 @@ def local_file(url):
         if not m or PACKAGES.get(m.group(1)) != m.group(2):
             return None
         f = (NM / m.group(1) / m.group(3)).resolve()
-        return f if f.is_file() and NM.resolve() in f.parents else None
-    if url.startswith(KO_FILES):
-        f = (NM / "@fontsource/nanum-myeongjo/files" / url[len(KO_FILES):]).resolve()
         return f if f.is_file() and NM.resolve() in f.parents else None
     return None
 
@@ -80,8 +69,6 @@ def route(page):
         url = r.request.url
         if url.startswith(("file:", "data:", "about:", "blob:")):
             return r.continue_()
-        if url.startswith(GOOGLE_CSS):
-            return r.fulfill(body=korean_css(), content_type="text/css", headers=cors)
         f = local_file(url)
         if f:
             return r.fulfill(path=str(f), content_type=TYPES.get(f.suffix, "application/octet-stream"), headers=cors)

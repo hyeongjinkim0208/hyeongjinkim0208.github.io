@@ -199,7 +199,8 @@ def check_static(src, theme):
     expect("static: font files pinned to the versions listed in tools/webfonts.py", bool(faces) and all(known), str([f[3] for f in faces]))
     preloads = set(re.findall(r'<link rel="preload" as="font" type="font/woff2" crossorigin href="([^"]+)">', src))
     expect("static: preloaded fonts are among the declared faces", bool(preloads) and preloads <= {f[3] for f in faces}, str(preloads))
-    expect("static: Korean font link", src.count(f'<link rel="stylesheet" href="{webfonts.GOOGLE_CSS}&display=swap">') == 1)
+    shown = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", "", src, flags=re.S)
+    expect("static: no Korean text on the page (HJ 2026-12-25), and no Korean font asked for", not re.search(r"[\u3131-\u318E\uAC00-\uD7A3]", shown) and "fonts.googleapis.com" not in src)
     expect("static: running foot drawn by the page (@page margin boxes)", "@bottom-left { content:" in src and '@bottom-right { content: counter(page) " / " counter(pages);' in src)
     folder = re.findall(r"var FOLDER = '([^']+)';", src)
     minimum = re.findall(r"var MIN_CONTRAST = ([\d.]+);", src)
@@ -213,7 +214,7 @@ def check_look(sc, theme, tabs):
     light, dark = theme["light"], theme["dark"]
     ctx, pg = sc.open(1280, 860, "light", "#" + tabs[1][1][0] if len(tabs) > 1 else "")
     loaded = set(pg.evaluate("Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family.replace(/['\"]/g, '') + ' ' + f.weight + ' ' + f.style)"))
-    want = {"Computer Modern 400 normal", "Computer Modern 400 italic", "Computer Modern 700 normal", "Computer Modern Typewriter 400 normal", "Nanum Myeongjo 400 normal"}
+    want = {"Computer Modern 400 normal", "Computer Modern 400 italic", "Computer Modern 700 normal", "Computer Modern Typewriter 400 normal"}
     expect("look: web fonts loaded" + ("" if sc.local_fonts else " (if this fails without network, use --local-fonts)"), want <= loaded, str(sorted(want - loaded)))
     body = pg.evaluate(CS, "body")
     expect("look: body in Computer Modern, 18px, regular", body["ff"].startswith('"Computer Modern"') and body["fs"] == "18px" and body["fw"] == "400", str(body))
@@ -224,8 +225,6 @@ def check_look(sc, theme, tabs):
     me, auth = pg.evaluate(CS, "#publications .auth .me"), pg.evaluate(CS, "#publications .auth")
     expect("look: own name in author lines is not bold", bool(me) and me["fw"] == auth["fw"] == "400" and me["color"] == auth["color"], str(me))
     expect("look: journal names italic", pg.evaluate(CS, "#publications .meta em")["fst"] == "italic")
-    ko = pg.evaluate(CS, "#publications .ko")
-    expect("look: Korean lines use Computer Modern for digits, then Nanum Myeongjo", ko["ff"].startswith('"Computer Modern"') and '"Nanum Myeongjo"' in ko["ff"], str(ko))
     doi, doia = pg.evaluate(CS, "#publications .doi"), pg.evaluate(CS, "#publications .doi a")
     expect("look: DOI in typewriter, underlined, in the accent colour", doi["ff"].startswith('"Computer Modern Typewriter"') and doia["deco"] == "underline" and doia["color"] == rgb(light["accent"]), str(doia))
     tab = pg.evaluate(CS, '#tabs a[aria-current="page"]')
@@ -704,8 +703,8 @@ def check_pdf(html, local_fonts):
                 fonts.add((str(o.get("/BaseFont")), str(o.get("/Subtype"))))
             texts.append(page.extract_text() or "")
         names = " ".join(n for n, _ in fonts)
-        expect("pdf: real fonts embedded (no Type 3), Computer Modern and Nanum Myeongjo among them",
-               bool(fonts) and all(t != "/Type3" for _, t in fonts) and "CMUSerif-Roman" in names and "CMUSerif-Bold" in names and "NanumMyeongjo" in names, str(sorted(fonts))[:400])
+        expect("pdf: real fonts embedded (no Type 3), Computer Modern among them",
+               bool(fonts) and all(t != "/Type3" for _, t in fonts) and "CMUSerif-Roman" in names and "CMUSerif-Bold" in names, str(sorted(fonts))[:400])
         expect("pdf: running foot on every page", all("Curriculum Vitae" in t for t in texts), str([i + 1 for i, t in enumerate(texts) if "Curriculum Vitae" not in t]))
         expect("pdf: no Theme panel words", not any(re.search(r"Presets|Not saved yet|Using the colours", t) for t in texts))
         print(f"     PDF: {len(reader.pages)} pages, {out.stat().st_size:,} bytes")

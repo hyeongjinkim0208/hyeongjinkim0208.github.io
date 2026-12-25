@@ -25,7 +25,7 @@
 - About은 1인칭(I)으로 쓴다, 두 문단으로 쓴다(큰 글씨 머리 문단과 자료, 방법을 적는 한 문단, HJ 선택 2026-12-25), 직위와 학위는 왼쪽 이름 아래와 Appointments, Education 절에 있으므로 About 에 되풀이하지 않는다
 - 학위는 미국식으로 적는다(공학 학사는 B.S.)
 - 지도교수와 공저자 전봉걸은 "Bong Guel Chun"으로 적는다
-- 국문 발표물은 영문 제목을 먼저 쓰고 국문 원제를 아래에 병기한다
+- 페이지에는 한글을 적지 않는다(HJ 결정 2026-12-25): 국문 이름, 국문 직함, 국문 원제를 모두 뺐고 국문 발표물은 영문 제목만 적는다, 아래 줄들의 국문 원제 규칙은 다시 넣을 때를 위한 기록이다(뺀 글은 2026-12-25 이전 커밋의 index.html 에 있음)
 - 위탁 기관은 실제 수행 센터가 아니라 상위 기관 약어로 적는다(LIMAC은 KRILA, LOMAC은 LOFA)
 - 연도 칸은 게재 연도, Forthcoming, Revise and resubmit, Under review, Submitted, Draft(Working Papers 의 투고 전 초고), In progress(Work in Progress 절) 중 하나로 쓴다
 - 연구비는 지원 기관, 재원 부처, 과제번호를 함께 적는다(예: National Research Foundation of Korea (NRF), funded by the Ministry of Education · NRF-2023S1A5B5A19093456)
@@ -134,8 +134,8 @@
 
 ## 10. 글꼴과 색
 
-- 글꼴은 TeX 의 Computer Modern 한 벌이다(HJ 결정 2026-12-25): 본문과 제목은 CMU Serif(보통, 기울임, 굵게), 라벨(탭, Contact 같은 작은 머리, 묶음 이름, 단추)은 같은 글꼴의 작은 대문자, 전자우편과 전화번호와 DOI 는 타자기체, 국문 줄은 나눔명조이고 그 안의 숫자와 로마자는 Computer Modern 이다
-- 글꼴 파일은 본문 머리의 `@font-face` 다섯 줄이 판 번호를 붙여 부른다: jsDelivr 의 `computer-modern@0.1.3`(CMU Serif 네 벌)과 `katex@0.16.22`(KaTeX_Typewriter), 나눔명조는 Google Fonts 이다, 판 번호를 붙이지 않은 주소는 쓰지 않는다
+- 글꼴은 TeX 의 Computer Modern 한 벌이다(HJ 결정 2026-12-25): 본문과 제목은 CMU Serif(보통, 기울임, 굵게), 라벨(탭, Contact 같은 작은 머리, 묶음 이름, 단추)은 같은 글꼴의 작은 대문자, 전자우편과 전화번호와 DOI 는 타자기체, 한글은 쓰지 않아 국문 글꼴(나눔명조)은 부르지 않는다
+- 글꼴 파일은 본문 머리의 `@font-face` 다섯 줄이 판 번호를 붙여 부른다: jsDelivr 의 `computer-modern@0.1.3`(CMU Serif 네 벌)과 `katex@0.16.22`(KaTeX_Typewriter), 판 번호를 붙이지 않은 주소는 쓰지 않는다
 - CMU Serif 는 TrueType 윤곽 파일을 쓴다, CFF 윤곽 파일(@fontsource/cmu-serif)은 Chrome 이 PDF 에 Type 3 로 싣는 것을 확인했다(2026-12-25), 글꼴을 바꿀 때는 PDF 의 글꼴 목록에 Type 3 가 없는지 본다
 - 글꼴을 바꾸면 `tools/build_pdf.py` 의 FONTS(내려받기 검사 목록), `@page` 여백 상자의 글꼴 이름, `tools/webfonts.py` 의 PACKAGES(받아 둘 꾸러미와 판)도 같이 고친다
 - 작은 대문자는 글꼴의 smcp 기능으로 나온다(`font-variant-caps: small-caps`), 단추처럼 대문자가 섞인 라벨은 `text-transform: lowercase` 를 같이 쓴다(글꼴의 c2sc 표에 대문자 I 가 없어 all-small-caps 로는 I 만 크게 나옴)
@@ -185,3 +185,4 @@
 - 2026-12-25(여덟 번째): 글꼴과 색을 바꿈(HJ 요청: 글꼴은 TeX 꼴로, 민트색은 밝은 화면과 어두운 화면 모두에서 빼고 검정으로 맞춤), (1) 글꼴을 Newsreader, Source Sans 3, IBM Plex Mono, Noto Sans KR 에서 Computer Modern(CMU Serif), KaTeX_Typewriter, 나눔명조로 바꾸고 라벨을 작은 대문자로, 탭 안 바로가기를 기울임꼴로 적음, (2) 색을 강조색 없는 먹색 한 가지로 바꾸고 링크에 가는 밑줄을 둠, 인쇄 색도 검정으로, (3) 줄 제목을 보통 굵기로 바꿈, (4) PDF 의 쪽 아래 이름과 쪽 번호를 Arial 꼬리말에서 `@page` 여백 상자로 옮겨 본문 글꼴로 찍고 인쇄 배율을 0.78 에서 0.74 로 고침(9쪽 그대로), tools/build_pdf.py 의 글꼴 검사 목록과 꼬리말을 그에 맞춤, (5) 좁은 화면의 바로가기에서 Journal 을 감추고 번호는 넓은 화면에서만 보이게 함(글자 폭이 넓어져 한 줄에 들어가지 않았음), (6) Claude 검색용 설명 줄의 꼴 설명을 고침, 10절(글꼴과 색)을 더하고 8절, 9절을 고침, 본문 내용은 바꾸지 않음, 같은 날 이름 크기를 41px 에서 39px 로 줄임(41px 은 왼쪽 단 폭 272px 에 남는 폭 없이 맞아 Claude 안 미리보기에서 두 줄로 넘어감)
 - 2026-12-25(아홉 번째): HJ 요청 두 가지를 반영함, (1) 흐린 글자색을 없애 모든 글자를 글자색 하나로 맞춤(지금 보는 탭은 아래 줄, 바로가기는 밑줄로 표시, DOI 와 국문 줄과 연도 칸도 같은 색, PDF 도 같음), (2) 테마 색을 HJ 가 원본 페이지에서 직접 고를 수 있게 함: 색을 테마 여섯 색(밝은 화면과 어두운 화면의 바탕, 글자, 강조)으로 줄이고 나머지 색은 거기서 섞어 만들게 고침(옛 --muted, --faint, --surface, --accent-ink, --focus 는 없앰), 왼쪽 단에 Theme 판을 더하고(원본 페이지에서만 보임) 고른 색은 원본 페이지의 자료 저장소(db)에 둠, 원본 페이지 선언에 db 를 더함, 공개 페이지와 PDF 로 옮기는 tools/apply_theme.py 를 더함, 5절과 10절을 고침, 본문 내용은 바꾸지 않음, 같은 날 넓은 화면에서 Theme 판을 펴면 왼쪽 단이 창보다 길어져 Save 단추가 화면 밖에 놓이는 것을 고침(판을 편 동안 왼쪽 단이 그 자리에서 스크롤됨)
 - 2026-12-25(열 번째): HJ 요청 세 가지를 반영함, (1) Journal Articles 저자 줄의 본인 이름에서 굵은 글씨를 뺌, (2) Theme 판에서 Save 를 누르면 공개 페이지와 PDF 까지 따라가게 함: 판이 고른 색을 Dropbox 의 `/Research/working/_cv_theme` 에 요청 파일로 남기고(원본 페이지 선언의 Dropbox 도구에 create_file 을 더함, 폴더를 새로 만듦), 자동 반영(`tools/dropbox_sync.py`)이 가장 늦은 요청을 `tools/apply_theme.py` 의 기준으로 옮겨 `tools/theme_state.json` 에 적음, 대비가 4.5 에 못 미치는 색은 판에서 Save 가 눌리지 않게 함, `tools/sync_body.py` 가 저장소의 여섯 색을 그대로 두게 함, (3) 그동안 작업 공간에만 있던 점검 스크립트를 `tools/check_page.py` 하나로 묶어 저장소에 넣음: 기대값을 내용이 아니라 꼴에서 읽게 고쳐 쓰고 비공개 자료(논문 상태 기록)의 경로는 선택 인자로 뺌, 글꼴 주소에 닿지 않는 곳에서 쓰는 `tools/webfonts.py`(글꼴을 받아 화면에 물림)와 저장소 본문으로 원본 페이지 파일을 만드는 `tools/artifact_file.py` 를 더함, `tools/build_pdf.py` 의 `--local-fonts` 는 받아 둔 글꼴을 물려 찍는 뜻으로 바꿈, 그 밖에 점검에서 드러난 것 하나를 고침(휴대폰 About 탭에서 맨 아래에 있다가 맨 위로 한 번에 올라가면 바로가기 표시가 마지막 절에 남던 것, 첫 절보다 위에서는 첫 절을 표시), 저장소에 잘못 들어가 있던 `tools/__pycache__` 의 파일을 뺌, 1절, 5절, 6절, 7절, 8절, 9절, 10절을 고침, 본문 내용은 바꾸지 않음
+- 2026-12-25(열한 번째): HJ 요청으로 페이지의 한글을 모두 뺌: 이름 아래 국문 이름, Appointments 의 국문 직함, 학위논문과 학술지 논문과 보고서와 책의 국문 원제 32줄, 맨 아래 안내는 "Works published in Korean are listed with English titles." 로 고침, 나눔명조 글꼴 링크와 `--ko` 글꼴 묶음, `tools/build_pdf.py` 와 `tools/webfonts.py` 와 `tools/check_page.py` 의 나눔명조 줄도 뺌(점검은 페이지에 한글이 없는지를 봄), 3절과 10절을 고침
