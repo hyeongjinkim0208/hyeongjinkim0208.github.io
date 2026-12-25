@@ -215,7 +215,13 @@ def pull(work):
     (work / "entries_changed").write_text("1" if changed else "0")
     print("CV 반영 기록: " + ("바뀜, push 단계에서 Dropbox 에 올림" if changed else "변경 없음"))
     after_wp = index.read_bytes()
-    theme = pull_theme(tok)
+    try:
+        theme = pull_theme(tok)
+    except Exception as e:  # 테마 쪽에서 무슨 일이 나도 위에서 만든 Working Papers 절은 커밋되게 한다
+        print(f"::warning::테마 요청을 다루다 멈춤, 이번 회차는 테마를 건너뜀: {type(e).__name__}: {e}")
+        theme = None
+        if index.read_bytes() != after_wp:
+            index.write_bytes(after_wp)
     (work / "commit_message").write_text(commit_message(after_wp != before, theme, index.read_bytes() != after_wp, today), encoding="utf-8")
 
 
