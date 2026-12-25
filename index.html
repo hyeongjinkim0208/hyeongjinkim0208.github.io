@@ -304,7 +304,6 @@
   .meta em { font-style: italic; }
   .ko { font-family: var(--ko); font-size: 14.5px; line-height: 1.5; }
   .auth { font-size: 17px; line-height: 1.36; }
-  .auth .me { font-weight: 700; color: var(--ink); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .tag {
     font-size: 14.5px;
@@ -1312,6 +1311,9 @@
       var end = atEnd();
       if (end) mark(endId());
       else if (wasEnd) { var id = bandId(); if (id) mark(id); }
+      // Above the first section of the tab (a phone shows the name and contact before it), the first section is marked
+      var lead = end ? null : document.getElementById(tabIds()[0]);
+      if (lead && lead.getBoundingClientRect().top > window.innerHeight * 0.3) mark(lead.id);
       wasEnd = end;
     }
     window.addEventListener('scroll', function () {
@@ -1473,7 +1475,8 @@
 <script>
   // Theme 판(원본 페이지 전용): 테마 여섯 색(밝은 화면과 어두운 화면의 바탕, 글자, 강조)을 고르고 이 페이지의 자료 저장소(settings/theme)에 둔다
   // 공개 페이지에는 window.claude 가 없어 판이 감춰진 채이고, 스타일 머리에 적힌 여섯 값이 그대로 쓰인다
-  // 저장한 색을 공개 페이지와 PDF 에 옮기는 일은 tools/apply_theme.py 가 한다(CV_갱신절차.md 10절)
+  // Save 를 누르면 같은 색을 Dropbox 의 요청 파일(/Research/working/_cv_theme/theme_YYMMDD_HHMMSS.json)로도 남긴다,
+  // GitHub 자동 반영(tools/dropbox_sync.py)이 다음에 돌 때 그 요청을 공개 페이지와 PDF 에 옮긴다(CV_갱신절차.md 10절)
   (function () {
     var panel = document.getElementById('theme');
     if (!panel) return;
@@ -1484,6 +1487,8 @@
       navy: ['#F6F7F9', '#171B24', '#1F3F8A', '#131620', '#E8EAF0', '#A3B8F2'],
       brick: ['#F8F6F4', '#1D1A19', '#8C3222', '#171616', '#ECE8E4', '#E59C86']
     };
+    var FOLDER = '/Research/working/_cv_theme';  // 요청 파일을 두는 Dropbox 폴더, tools/dropbox_sync.py 의 THEME_DIR 과 같게
+    var MIN_CONTRAST = 4.5;                      // tools/apply_theme.py 의 MIN_CONTRAST 와 같게
     function hex(v) { v = String(v == null ? '' : v).trim(); return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : null; }
     function same(a, b) { return KEYS.every(function (k) { return a[k] === b[k]; }); }
     function lum(h) {
@@ -1493,9 +1498,16 @@
       }, 0);
     }
     function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    // 글자나 강조색이 바탕과 너무 가까운지(공개 페이지로 옮기는 쪽이 받지 않는 색)
+    function low(v) {
+      return ['l', 'd'].some(function (s) {
+        return Math.min(ratio(v[s + '-ink'], v[s + '-bg']), ratio(v[s + '-accent'], v[s + '-bg'])) < MIN_CONTRAST;
+      });
+    }
 
-    // 스타일에 적힌 값(공개 페이지의 색): 덮어쓰기 전에 읽어 둔다
-    var cs = getComputedStyle(root), baked = {}, cur = {}, saved = null, ref = null, busy = false, failed = '';
+    // 스타일에 적힌 값(이 파일을 만들 때의 공개 페이지 색): 덮어쓰기 전에 읽어 둔다
+    // request 는 저장된 색을 공개 페이지 쪽에 넘겼는지: 파일 이름이면 넘김, null 이면 아직, undefined 면 그 칸이 없는 옛 기록
+    var cs = getComputedStyle(root), baked = {}, cur = {}, saved = null, request, ref = null, mcp = null, mcpReady = null, busy = '', failed = '';
     KEYS.forEach(function (k) { baked[k] = hex(cs.getPropertyValue('--' + k)) || '#000000'; cur[k] = baked[k]; });
     var el = {}, out = {};
     KEYS.forEach(function (k) { el[k] = document.getElementById('th-' + k); out[k] = document.getElementById('th-' + k + '-out'); });
@@ -1507,6 +1519,10 @@
         if (cur[k] === baked[k]) root.style.removeProperty('--' + k); else root.style.setProperty('--' + k, cur[k]);
       });
     }
+    // 저장은 됐으나 공개 페이지 쪽에 아직 넘기지 못한 색인지
+    function waiting() {
+      return !!saved && (request === null || (request === undefined && !same(saved, baked)));
+    }
     function show() {
       KEYS.forEach(function (k) {
         if (String(el[k].value).toUpperCase() !== cur[k]) el[k].value = cur[k].toLowerCase();
@@ -1514,15 +1530,19 @@
       });
       ['l', 'd'].forEach(function (s) {
         var t = ratio(cur[s + '-ink'], cur[s + '-bg']), a = ratio(cur[s + '-accent'], cur[s + '-bg']);
-        document.getElementById('th-' + s + '-note').textContent = 'Contrast: text ' + t.toFixed(1) + ', accent ' + a.toFixed(1) + (Math.min(t, a) < 4.5 ? ' (low, hard to read)' : '');
+        document.getElementById('th-' + s + '-note').textContent = 'Contrast: text ' + t.toFixed(1) + ', accent ' + a.toFixed(1)
+          + (Math.min(t, a) < MIN_CONTRAST ? ' (too low: needs ' + MIN_CONTRAST + ' or more)' : '');
       });
-      var dirty = !same(cur, saved || baked);
-      saveBtn.disabled = busy || !dirty || !ref;
-      revertBtn.disabled = busy || !dirty;
-      statusEl.textContent = busy ? 'Saving…' : failed ? failed : dirty ? 'Not saved yet.'
+      var dirty = !same(cur, saved || baked), tooLow = low(cur), unsent = !dirty && waiting();
+      saveBtn.disabled = !!busy || !ref || tooLow || !(dirty || unsent);
+      revertBtn.disabled = !!busy || !dirty;
+      statusEl.textContent = busy ? busy : failed ? failed
+        : dirty ? (tooLow ? 'Not saved. The contrast is too low to save.' : 'Not saved yet.')
         : !saved ? 'Using the colours of the public page.'
-        : same(saved, baked) ? 'Saved. The public page uses the same colours.'
-        : 'Saved in this master page. The public page and the PDF change when Claude publishes the theme.';
+        : unsent ? (tooLow ? 'Saved here. The contrast is too low for the public page, which keeps its colours.'
+          : 'Saved here, but not yet passed on to the public page. Press Save to pass it on.')
+        : typeof request === 'string' ? 'Saved. The public page and the PDF take these colours at their next sync, within a few hours of saving.'
+        : 'Saved. The public page uses the same colours.';
     }
     function put(values) { KEYS.forEach(function (k, i) { cur[k] = values[i]; }); failed = ''; paint(); show(); }
     function parse(d) {
@@ -1533,20 +1553,65 @@
     // 저장소의 값이 오면: 고치는 중이 아니면 그 값을 입히고, 고치는 중이면 고른 색을 그대로 둔다
     function take(snap) {
       var edited = !same(cur, saved || baked);
-      saved = snap && snap.exists ? parse(snap.data()) : null;
+      var d = snap && snap.exists ? snap.data() : null;
+      saved = d ? parse(d) : null;
+      request = !d ? undefined : typeof d.request === 'string' ? d.request : d.request === null ? null : undefined;
       if (!edited) { var next = saved || baked; KEYS.forEach(function (k) { cur[k] = next[k]; }); paint(); }
       show();
     }
+    // 요청 파일 이름에 쓰는 시각(Asia/Seoul, YYMMDD_HHMMSS)
+    function stampOf(t) {
+      var s = new Date(t.getTime() + 9 * 3600 * 1000).toISOString();
+      return s.slice(2, 4) + s.slice(5, 7) + s.slice(8, 10) + '_' + s.slice(11, 13) + s.slice(14, 16) + s.slice(17, 19);
+    }
+    // Dropbox 에 넘기지 못한 까닭을 고칠 길과 함께 적는다(색은 이미 이 페이지에 저장된 뒤)
+    function whyNot(e) {
+      var code = e && typeof e.code === 'string' ? e.code : 'upstream_error';
+      if (code === 'approval_required' || code === 'consent_required')
+        return 'Saved here. Passing the colours on to the public page needs your approval of the Dropbox step: press Save again and allow it.';
+      if (code === 'needs_reauth') return 'Saved here. Reconnect Dropbox in claude.ai Settings → Connectors, then press Save again.';
+      if (code === 'server_not_connected' || code === 'selection_required' || code === 'server_not_found')
+        return 'Saved here. Add Dropbox in claude.ai Settings → Connectors, then press Save again.';
+      if (code === 'not_in_manifest' || code === 'blocked_by_policy' || code === 'not_granted' || code === 'capability_disabled' || code === 'capability_removed')
+        return 'Saved here. Dropbox is not allowed for this page in this view, so the public page keeps its colours until Claude publishes the theme.';
+      if (code === 'tool_error') {
+        var m = String((e && e.message) || '').replace(/\s+/g, ' ').trim();
+        if (/PARENT_NOT_FOUND/i.test(m)) return 'Saved here. The Dropbox folder ' + FOLDER + ' is missing, so the colours could not be passed on.';
+        return 'Saved here. Dropbox refused the copy for the public page' + (m ? ': ' + m.slice(0, 140) : '.');
+      }
+      return 'Saved here. Dropbox did not answer (' + code + '), so the copy for the public page may be missing: press Save again in a moment.';
+    }
+    // 저장한 색을 Dropbox 의 요청 파일로 남긴다: 새 파일을 하나 만들 뿐 있는 파일은 건드리지 않는다, Save 를 누를 때만 부른다
+    function pass(doc, when) {
+      busy = 'Saved here. Passing the colours on to the public page…'; show();
+      (mcpReady || Promise.resolve()).then(function () {
+        if (!mcp) {
+          busy = ''; failed = 'Saved here. Dropbox cannot be reached from this view, so the public page keeps its colours until Claude publishes the theme.'; show();
+          return;
+        }
+        var name = 'theme_' + stampOf(when) + '.json';
+        var text = JSON.stringify({ light: doc.light, dark: doc.dark, savedAt: doc.savedAt }, null, 2) + '\n';
+        mcp.callTool('Dropbox', 'create_file', { path: FOLDER + '/' + name, content: text }).then(function () {
+          request = name; busy = ''; show();
+          // 넘겼다는 표시만 더하는 것이라 이 쓰기가 실패해도 그대로 둔다(다음에 Save 를 누르면 요청이 한 번 더 남을 뿐)
+          ref.set({ light: doc.light, dark: doc.dark, savedAt: doc.savedAt, request: name }).then(null, function () {});
+        }, function (e) { busy = ''; failed = whyNot(e); show(); });
+      });
+    }
     function save() {
-      if (!ref || busy || same(cur, saved || baked)) return;
+      if (!ref || busy || low(cur)) return;
+      if (same(cur, saved || baked) && !waiting()) return;
       var mine = {}; KEYS.forEach(function (k) { mine[k] = cur[k]; });
-      busy = true; failed = ''; show();
-      ref.set({
+      var when = new Date();
+      var doc = {
         light: { bg: mine['l-bg'], ink: mine['l-ink'], accent: mine['l-accent'] },
         dark: { bg: mine['d-bg'], ink: mine['d-ink'], accent: mine['d-accent'] },
-        savedAt: new Date().toISOString()
-      }).then(function () { busy = false; saved = mine; show(); }, function (e) {
-        busy = false;
+        savedAt: when.toISOString(),
+        request: null
+      };
+      busy = 'Saving…'; failed = ''; show();
+      ref.set(doc).then(function () { saved = mine; request = null; pass(doc, when); }, function (e) {
+        busy = '';
         failed = 'Could not save' + (e && e.code ? ' (' + e.code + ')' : '') + '. Only the owner of this page can change the theme.';
         show();
       });
@@ -1607,6 +1672,8 @@
         failed = 'The saved theme could not be read' + (e && e.code ? ' (' + e.code + ')' : '') + '.';
         show();
       });
+      // Dropbox 는 Save 때 요청 파일을 남기는 데만 쓴다, 이 화면에서 쓸 수 없으면 색은 이 페이지에만 저장된다
+      mcpReady = window.claude.use('mcp').then(function (m) { mcp = m && typeof m.callTool === 'function' ? m : null; }, function () {});
     }, function () {});
   })();
 </script>

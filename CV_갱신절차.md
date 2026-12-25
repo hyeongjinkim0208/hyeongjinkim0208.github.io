@@ -7,7 +7,7 @@
 - 원본은 Claude artifact "Hyeongjin Kim"(https://claude.ai/artifact/WTGE4GsR2NqgDpkA1C8RHE)이다
 - 공개 페이지는 GitHub Pages 주소 https://hyeongjinkim0208.github.io/ 이고 저장소는 hyeongjinkim0208/hyeongjinkim0208.github.io 이다
 - Google Sites에는 공개 페이지 주소만 링크하고 내용은 따로 고치지 않는다
-- 저장소 index.html 에서 `<!-- CV-BODY-START` 와 `<!-- CV-BODY-END -->` 사이는 원본 페이지 본문과 늘 같아야 한다, 예외는 Working Papers 절, Work in Progress 절(목차 줄의 hidden 포함), "Last updated" 줄로 저장소 쪽이 앞설 수 있다(7절)
+- 저장소 index.html 에서 `<!-- CV-BODY-START` 와 `<!-- CV-BODY-END -->` 사이는 원본 페이지 본문과 늘 같아야 한다, 예외는 Working Papers 절, Work in Progress 절(목차 줄의 hidden 포함), "Last updated" 줄(7절), 테마 여섯 색 줄(10절)로 저장소 쪽이 앞설 수 있다
 - 표시 바깥(문서 머리 부분, meta 설명, 끝 태그)은 저장소에서만 관리한다
 - Working Papers 절과 Work in Progress 절은 논문 상태 기록 `Dropbox/Research/working/_paper_status.json`(Research milestone 상황판이 읽는 파일)에서 `tools/build_working_papers.py` 로 만든다, 두 절은 손으로 고치지 않는다(7절)
 - CV 쪽 반영 기록과 CV 표기 덮어쓰기는 `Dropbox/Research/working/_cv_entries.json` 에 둔다, 상태 파일은 여러 세션이 함께 고치므로 CV 작업에서는 읽기만 한다
@@ -64,8 +64,10 @@
 ## 5. 반영 순서
 
 - Working Papers 나 Work in Progress 가 바뀔 때: 할 일이 없다, 상태 파일만 고치면 GitHub 자동 반영이 다음에 돌 때 공개 페이지를 고치고(예약은 10분마다이나 실제로는 몇 시간에 한 번, 7절), 원본 페이지는 Claude 안에서 열 때 Dropbox 에서 바로 다시 그린다, 급하면 GitHub 저장소 Actions 탭의 Sync Working Papers 에서 Run workflow 를 누른다
-- 다른 절이 바뀔 때: 원본 페이지를 고쳐 다시 게시하고, 게시한 본문 파일로 `python3 tools/sync_body.py <본문 파일>` 을 실행해 index.html 표시 사이를 교체한다, 이때 Working Papers 절과 Work in Progress 절은 index.html 에 있던 것을 그대로 두고 "Last updated" 는 늦은 달을 쓴다
-- 원본 페이지를 다시 게시할 때는 capabilities 를 빼고 게시해 Dropbox 읽기 설정(mcp: Dropbox fetch)과 자료 저장소 설정(db, 테마 색을 담음, 10절)을 그대로 둔다
+- 다른 절이 바뀔 때: 원본 페이지를 고쳐 다시 게시하고, 게시한 본문 파일로 `python3 tools/sync_body.py <본문 파일>` 을 실행해 index.html 표시 사이를 교체한다, 이때 Working Papers 절과 Work in Progress 절, 테마 여섯 색은 index.html 에 있던 것을 그대로 두고 "Last updated" 는 늦은 달을 쓴다
+- 저장소의 index.html 을 먼저 고쳤을 때는 반대로 `python3 tools/artifact_file.py <받아 둔 원본 페이지 파일> <낼 파일>` 로 원본 페이지에 올릴 파일을 만든다, 받아 둔 파일의 머리와 꼬리는 그대로 두고 본문만 저장소 것으로 바꾼다
+- 원본 페이지를 다시 게시할 때는 capabilities 를 빼고 게시해 Dropbox 설정(mcp: Dropbox 의 fetch 와 create_file)과 자료 저장소 설정(db, 테마 색을 담음, 10절)을 그대로 둔다
+- 올리기 전에 `python3 tools/check_page.py` 로 점검한다(6절), 저장소의 index.html 과 원본 페이지에 올릴 파일을 둘 다 본다
 - `git diff` 로 의도한 줄만 바뀌었는지 확인한다
 - 바뀐 내용을 한 줄로 적어 main에 커밋하고 push한다
 - 1–2분 뒤 공개 주소에서 바뀐 항목이 보이는지 확인한다
@@ -76,6 +78,12 @@
 - 왼쪽 "Last updated" 의 월을 고친 달로 맞춘다
 - 섹션 개수 표시와 실제 항목 수가 같은지 본다
 - 투고 원고, CV, 다른 문서 사이에 이름 철자나 과제번호가 다르게 적힌 곳이 있으면 알린다
+- `python3 tools/check_page.py` 를 돌려 마지막 줄이 ALL PASSED 인지 본다(HJ 요청 2026-12-25, 점검 스크립트를 저장소에 둠), 원본 페이지에 올릴 파일은 `--html <파일>` 로 한 번 더 본다, 틀린 줄만 보려면 `-q`
+- 글꼴 주소(jsDelivr, Google Fonts)에 닿지 않는 작업 공간에서는 먼저 `python3 tools/webfonts.py` 로 글꼴을 받아 두고(`tools/.webfonts`, git 에는 넣지 않음) `--local-fonts` 를 붙인다, PDF 의 쪽수와 글꼴까지 보려면 `--pdf` 를 더한다(pypdf 필요)
+- 점검은 묶음으로 나뉜다: 파일 글(static), 꼴과 넘침과 남는 폭(look), 탭과 절과 개수 표시(tabs), 바로가기의 지금 보는 절 표시(marks), 인쇄(print), Theme 판(theme), 자동 반영이 테마 요청을 다루는 규칙(sync), `--only static,theme` 처럼 골라 돌릴 수 있다
+- 받아 둔 `_paper_status.json`, `_cv_entries.json` 사본을 `--status`, `--entries` 로 주면 Claude 안에서 다시 그리는 목록이 정적 목록과 같은지도 본다(live), 이 사본은 비공개 자료라 저장소 밖에 둔다
+- 점검의 기대값은 내용이 아니라 꼴에서 온다(절, 항목 수, 색을 페이지에서 읽어 서로 맞는지 봄), CV 내용을 고칠 때는 점검을 고치지 않고 꼴을 일부러 바꿀 때(글꼴, 굵기, Theme 판의 안내 글)만 `tools/check_page.py` 의 해당 줄을 같이 고친다
+- Theme 판과 실시간 목록은 `window.claude` 를 흉내 낸 것으로 보므로 실제 Claude 화면의 동작(Dropbox 허락 창 등)은 이 점검으로 확인되지 않는다
 
 ## 7. Research milestone 연계
 
@@ -88,7 +96,7 @@
 - 대표작 묶음: featured 에 적힌 원고 가운데 Working Papers 에 있는 것만 Selected 묶음에 오르고 나머지는 Other working papers 묶음에 7절의 순서 규칙대로 선다, featured 가 비었거나 Working Papers 의 원고가 모두 대표작이거나 하나도 아니면 묶음 이름 없이 한 목록으로 보인다, 대표작이 게재돼 Journal Articles 로 옮겨 가면 featured 에서 지운다
 - 상태 파일의 cv.synced 는 2026-10-24 판의 흔적이다, _cv_entries.json 이 있으면 쓰지 않는다
 - 상황판(Research milestone)은 상태 파일과 overrides 로 CV 에 나올 값을 계산해 synced 와 비교하고, 다르면 논문별 현황 표의 CV 열에 "갱신 필요"를 보인다, 자동 반영이 한 번 돌면 사라진다, 예약은 10분마다이지만 GitHub 이 실제로는 몇 시간에 한 번만 돌리므로(2026-12-25 실행 기록 확인, 간격 4–7시간) 몇 시간 남아 있는 것은 정상이다, 하루 넘게 남아 있으면 Actions 탭에서 실패나 멈춤을 확인한다
-- GitHub 자동 반영: `.github/workflows/sync-working-papers.yml` 이 예약(10분마다로 적었으나 실제로는 몇 시간에 한 번)에 따라 `tools/dropbox_sync.py` 를 돌린다, Dropbox API 로 두 파일을 받아 스크립트를 돌리고, index.html 이 바뀌면 커밋해 push 하고, synced 가 바뀌면 Dropbox 의 옛 판을 `_bak/_cv_entries_YYMMDD_v<n>.json` 으로 복사한 뒤 덮어쓴다(받은 뒤 누가 고쳤으면 덮어쓰지 않고 다음 회차에 다시 함), 마지막 단계에서 PDF 판을 맞춘다(9절)
+- GitHub 자동 반영: `.github/workflows/sync-working-papers.yml` 이 예약(10분마다로 적었으나 실제로는 몇 시간에 한 번)에 따라 `tools/dropbox_sync.py` 를 돌린다, Dropbox API 로 두 파일을 받아 스크립트를 돌리고, 새 테마 요청이 있으면 테마 여섯 색도 옮기고(10절), index.html 이나 `tools/theme_state.json` 이 바뀌면 커밋해 push 하고, synced 가 바뀌면 Dropbox 의 옛 판을 `_bak/_cv_entries_YYMMDD_v<n>.json` 으로 복사한 뒤 덮어쓴다(받은 뒤 누가 고쳤으면 덮어쓰지 않고 다음 회차에 다시 함), 마지막 단계에서 PDF 판을 맞춘다(9절)
 - overrides 나 featured 를 손으로 고칠 때는 규칙 폴더 dropbox_작업규칙.md 대로 그날 첫 수정 전에 `_bak/_cv_entries_YYMMDD.json` 사본을 한 번 남기고 제자리에서 고친다, 고친 뒤 스크립트를 한 번 돌려 synced 까지 맞추거나 자동 반영을 기다린다
 - 자동 반영에 쓰는 열쇠는 저장소 Settings → Secrets and variables → Actions 의 DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN 이다, Dropbox 앱 이름은 hj-cv-sync
 - 자동 반영이 실패하면 GitHub 이 메일로 알린다, 저장소에 60일 동안 커밋이 없으면 GitHub 이 예약 실행을 멈추므로 그런 메일이 오면 Actions 탭에서 다시 켠다
@@ -109,7 +117,7 @@
 - `#nav` 의 Working Papers 와 Work in Progress 줄은 `<a href="#working-papers">`, `<a href="#work-in-progress">` 꼴 그대로 둔다, 속성을 더하면 tools/build_working_papers.py 와 tools/sync_body.py 가 줄을 찾지 못해 Work in Progress 줄을 하나 더 만든다, 두 절의 `<section ...>` 여는 줄과 들여쓰기도 그대로 둔다
 - 한 단으로 보이는 좁은 화면(880px 이하, 휴대폰)에서는 탭 줄이 페이지 맨 위에 오고, 이름과 연락처, Last updated 는 About 탭에서만 보인다(HJ 결정 2026-12-25, 탭이 연락처 아래에 있어 처음 화면에서 잘 보이지 않았음), 넓은 화면은 왼쪽에 이름과 연락처, 오른쪽 본문 위에 탭 줄 그대로다, 좁은 화면에서는 `.rail` 과 `.main` 이 display: contents 라 그 안의 묶음이 한 줄로 늘어서고 탭 줄만 order 로 앞에 온다
 - 주소 끝에 탭 이름(#about, #research, #policy, #other)이나 절 이름(#working-papers 등)을 붙이면 그 탭과 절이 바로 열린다
-- 탭 안 바로가기는 창 위에서 20–30% 자리를 지나는 절을 지금 보는 절로 표시한다, 페이지 끝에서는 짧은 마지막 절(Presentations, Professional Service)이 그 자리까지 올라오지 못하므로 주소에 적힌 절이 화면에 보이면 그 절을, 아니면 그 탭의 마지막 절을 표시한다(2026-12-25, 두 절을 더한 뒤 앞 절이 표시되던 것을 고침)
+- 탭 안 바로가기는 창 위에서 20–30% 자리를 지나는 절을 지금 보는 절로 표시한다, 페이지 끝에서는 짧은 마지막 절(Presentations, Professional Service)이 그 자리까지 올라오지 못하므로 주소에 적힌 절이 화면에 보이면 그 절을, 아니면 그 탭의 마지막 절을 표시한다(2026-12-25, 두 절을 더한 뒤 앞 절이 표시되던 것을 고침), 탭의 첫 절보다 위에 있을 때(휴대폰 About 탭의 이름과 연락처 자리)는 첫 절을 표시한다
 - 인쇄할 때와 스크립트가 돌지 않는 화면에서는 탭과 관계없이 모든 절이 보인다
 - 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다, Presentations 절은 Talks, Professional Service 절은 Service 로 줄여 적는다(휴대폰에서 바로가기가 한 줄에 다 들어가게), 좁은 화면(520px 이하)에서는 Honors & Grants 의 & Grants 와 Journal Articles 의 Journal 을 감춘다(`.wide`), 바로가기 앞의 번호는 넓은 화면(1040px 초과)에서만 보인다
 - Other 탭은 Other Research Projects 절을 담는다, 지금 경력에서 비중이 낮은 내용이라 Projects 대신 Other 로 부른다(HJ 결정 2026-12-25)
@@ -122,25 +130,32 @@
 - 찍기는 `tools/build_pdf.py`(Playwright 로 Chrome 을 띄워 인쇄, 머리말과 꼬리말은 따로 넣지 않음, 여백 상자를 그리려면 Chrome 131 이상)가 하고, 누리집 글꼴(10절)이 다 내려오지 않으면 실패로 끝낸다
 - 올리기는 `tools/publish_pdf.sh` 가 한다: index.html 의 지문(sha256)이 Release 의 `source.sha256` 과 같으면 아무것도 하지 않고, 다르면 다시 찍어 두 파일을 바꿔 끼운다, Release 가 없으면 만든다
 - 도는 때: index.html 이나 두 스크립트가 main 에 올라올 때(`.github/workflows/build-pdf.yml`), Working Papers 자동 반영의 마지막 단계(Actions 가 한 push 는 다른 워크플로를 깨우지 않아 따로 부름), Actions 탭 Build CV PDF 의 Run workflow
-- 절을 더하거나 꼴을 바꾼 뒤에는 PDF 를 내려받아 쪽 나눔과 글꼴을 한 번 본다, 컴퓨터에서 미리 찍어 보려면 `pip install playwright` 뒤 `python3 tools/build_pdf.py`(글꼴을 깔아 두고 찍을 때는 `--local-fonts`)
+- 절을 더하거나 꼴을 바꾼 뒤에는 PDF 를 내려받아 쪽 나눔과 글꼴을 한 번 본다, 컴퓨터에서 미리 찍어 보려면 `pip install playwright` 뒤 `python3 tools/build_pdf.py`, 글꼴 주소에 닿지 않는 곳에서는 `python3 tools/webfonts.py` 로 글꼴을 받은 뒤 `--local-fonts` 를 붙인다(받아 둔 글꼴을 화면에 물려 찍고 글꼴 검사도 그대로 함), Release 에 올리는 PDF 는 늘 `--local-fonts` 없이 Actions 가 찍는다
 
 ## 10. 글꼴과 색
 
 - 글꼴은 TeX 의 Computer Modern 한 벌이다(HJ 결정 2026-12-25): 본문과 제목은 CMU Serif(보통, 기울임, 굵게), 라벨(탭, Contact 같은 작은 머리, 묶음 이름, 단추)은 같은 글꼴의 작은 대문자, 전자우편과 전화번호와 DOI 는 타자기체, 국문 줄은 나눔명조이고 그 안의 숫자와 로마자는 Computer Modern 이다
 - 글꼴 파일은 본문 머리의 `@font-face` 다섯 줄이 판 번호를 붙여 부른다: jsDelivr 의 `computer-modern@0.1.3`(CMU Serif 네 벌)과 `katex@0.16.22`(KaTeX_Typewriter), 나눔명조는 Google Fonts 이다, 판 번호를 붙이지 않은 주소는 쓰지 않는다
 - CMU Serif 는 TrueType 윤곽 파일을 쓴다, CFF 윤곽 파일(@fontsource/cmu-serif)은 Chrome 이 PDF 에 Type 3 로 싣는 것을 확인했다(2026-12-25), 글꼴을 바꿀 때는 PDF 의 글꼴 목록에 Type 3 가 없는지 본다
-- 글꼴을 바꾸면 `tools/build_pdf.py` 의 FONTS(내려받기 검사 목록)와 `@page` 여백 상자의 글꼴 이름도 같이 고친다
+- 글꼴을 바꾸면 `tools/build_pdf.py` 의 FONTS(내려받기 검사 목록), `@page` 여백 상자의 글꼴 이름, `tools/webfonts.py` 의 PACKAGES(받아 둘 꾸러미와 판)도 같이 고친다
 - 작은 대문자는 글꼴의 smcp 기능으로 나온다(`font-variant-caps: small-caps`), 단추처럼 대문자가 섞인 라벨은 `text-transform: lowercase` 를 같이 쓴다(글꼴의 c2sc 표에 대문자 I 가 없어 all-small-caps 로는 I 만 크게 나옴)
-- 줄 제목(.t)은 보통 굵기이고 저자 줄의 본인 이름만 굵다, 절 제목(h2)은 굵다
+- 줄 제목(.t)과 저자 줄은 보통 굵기다, 저자 줄의 본인 이름도 굵게 하지 않는다(HJ 요청 2026-12-25, `<span class="me">` 표시는 그대로 둠), 굵은 것은 절 제목(h2)뿐이다
 - 색은 테마 여섯 색으로 정한다: 밝은 화면과 어두운 화면마다 바탕, 글자, 강조 세 색이고 본문 스타일 머리의 `--l-bg`, `--l-ink`, `--l-accent`, `--d-bg`, `--d-ink`, `--d-accent` 여섯 줄이 그 값이다, 줄과 밑줄과 옅은 바탕은 여섯 색에서 섞어 만들므로(color-mix) 따로 적지 않는다
 - 기본값은 강조색 없이 글자색 하나다(HJ 결정 2026-12-25, 민트색을 빼고 검정으로, 어두운 화면도 그에 맞춤): 밝은 화면은 종이색 바탕(#F8F7F4)에 먹색 글자(#1B1A18), 어두운 화면은 그 반전(바탕 #181715, 글자 #EDE9E0)이다
 - 흐린 글자색은 두지 않는다(HJ 결정 2026-12-25): 모든 글자가 글자색 하나이고, 지금 보는 탭은 아래 줄로, 지금 보는 바로가기는 밑줄로 표시한다
 - 링크는 색 대신 가는 밑줄로 알아보게 한다(인쇄에서는 밑줄을 뺌)
 - 인쇄와 PDF 는 밝은 화면의 글자색과 강조색을 흰 바탕에 쓴다
-- 테마는 HJ 가 원본 페이지에서 직접 고른다(HJ 요청 2026-12-25): 왼쪽 단의 Theme 판(원본 페이지에서만 보이고 공개 페이지에서는 감춰짐)에서 여섯 색을 고르고 Save 를 누르면 그 페이지의 자료 저장소(db 의 `settings/theme`, 소유자만 씀)에 남고 원본 페이지에는 바로 입혀진다, 판에는 밝은 화면과 어두운 화면 미리보기, 미리 맞춘 색(Ink, Navy, Brick), 글자와 바탕의 대비 표시가 있다, 넓은 화면에서 판을 펴면 왼쪽 단이 창보다 길어질 수 있어 판을 편 동안에는 왼쪽 단이 그 자리에서 스크롤된다
-- 고른 테마를 공개 페이지와 PDF 에 옮기는 것은 HJ 가 요청할 때 Claude 가 한다: 원본 페이지의 `settings/theme` 을 읽어(`db_get`) `python3 tools/apply_theme.py <json 파일>` 로 index.html 의 여섯 줄을 고치고 push 한 뒤, 같은 본문으로 원본 페이지를 다시 게시한다(그래야 Theme 판의 안내가 공개 페이지와 같다는 말로 바뀜), 스크립트는 색 꼴(#RRGGBB)이 아니거나 대비가 4.5 에 못 미치면 고치지 않는다
-- 원본 페이지의 선언(capabilities)은 mcp(Dropbox fetch)와 db(settings 는 소유자만 씀) 둘이다, Theme 판의 스크립트와 판의 꼴은 본문에 있어 공개 페이지에도 같은 글이 들어가지만 `window.claude` 가 없어 돌지 않는다
-- 이름 줄, 탭 줄, 탭 안 바로가기는 한 줄에 딱 맞지 않게 10px 넘게 남긴다(브라우저마다 글자 폭이 조금씩 달라 이름이 두 줄로 넘어가는 것을 미리보기에서 봄, 이름 39px 에서 넓은 화면의 남는 폭 13px)
+- 테마는 HJ 가 원본 페이지에서 직접 고른다(HJ 요청 2026-12-25): 왼쪽 단의 Theme 판(원본 페이지에서만 보이고 공개 페이지에서는 감춰짐)에서 여섯 색을 고르면 화면에 바로 보이고, Save 를 누르면 그 페이지의 자료 저장소(db 의 `settings/theme`, 소유자만 씀)에 남는다, 판에는 밝은 화면과 어두운 화면 미리보기, 미리 맞춘 색(Ink, Navy, Brick), 글자와 바탕의 대비 표시가 있다, 넓은 화면에서 판을 펴면 왼쪽 단이 창보다 길어질 수 있어 판을 편 동안에는 왼쪽 단이 그 자리에서 스크롤된다
+- 글자나 강조색의 대비가 4.5 에 못 미치면 Save 가 눌리지 않는다, 공개 페이지로 옮기는 쪽(`tools/apply_theme.py` 의 MIN_CONTRAST)과 같은 기준이다
+- Save 는 공개 페이지와 PDF 까지 이어진다(HJ 요청 2026-12-25): 자료 저장소에 쓴 뒤 같은 색을 Dropbox 의 `/Research/working/_cv_theme/theme_YYMMDD_HHMMSS.json`(Asia/Seoul 시각) 요청 파일로 새로 만든다(Dropbox 커넥터의 create_file, 있는 파일은 건드리지 않음), 처음 쓸 때 Claude 가 Dropbox 에 쓰는 것을 허락할지 묻는다, 넘기지 못하면 판이 까닭(허락 필요, Dropbox 다시 연결, 폴더 없음 등)을 적고 Save 를 다시 누르면 다시 넘긴다, 자료 저장소의 request 칸이 넘긴 요청 파일 이름이고 null 이면 아직 넘기지 못한 것이다
+- 요청은 GitHub 자동 반영(7절)이 옮긴다: `tools/dropbox_sync.py` 가 그 폴더에서 가장 늦게 올라온 요청 하나를 보고, `tools/theme_state.json` 에 적힌 마지막 요청보다 늦으면 색 꼴(#RRGGBB)과 대비 4.5 를 본 뒤 index.html 의 여섯 줄을 고치고 그 기록을 `tools/theme_state.json` 에 적어 함께 커밋한다, PDF 도 같은 회차에 다시 찍힌다, 기준에 맞지 않는 요청은 옮기지 않고 기록에 refused 로 남긴다
+- 예약 실행이 몇 시간에 한 번이라 Save 뒤 공개 페이지가 바뀌기까지 몇 시간 걸릴 수 있다, 급하면 Actions 탭 Sync Working Papers 의 Run workflow 를 누르거나 Claude 에게 테마 반영을 요청한다
+- 요청 파일은 읽기만 하고 지우지 않으므로 Save 한 번에 작은 파일이 하나씩 쌓인다, 정리는 HJ 가 요청할 때만 한다
+- 기다리지 않고 바로 옮길 때는 Claude 가 한다: 원본 페이지의 `settings/theme` 을 읽어(`db_get`) `python3 tools/apply_theme.py <json 파일>` 로 index.html 의 여섯 줄을 고치고 push 한다, 이 스크립트는 `tools/theme_state.json` 에 지금 시각을 적어 Dropbox 에 남아 있는 옛 요청이 나중에 색을 되돌리지 않게 한다
+- Theme 판을 거치지 않고 색을 고쳤으면(HJ 가 채팅으로 색을 정해 준 경우 등) 같은 색을 원본 페이지의 `settings/theme` 에도 쓴다(`db_write`, request 칸에는 "by hand"), 그러지 않으면 원본 페이지가 예전에 저장된 색을 덧입혀 공개 페이지와 달라 보인다
+- 원본 페이지 파일에 적힌 여섯 색은 저장소보다 뒤처져 있을 수 있다(자동 반영은 저장소만 고침), 원본 페이지는 저장된 색을 열 때 덧입히므로 보이는 색은 같고, 원본 페이지 파일을 다시 올릴 때 저장소 값으로 맞춰진다(5절), `tools/sync_body.py` 는 저장소의 여섯 색을 그대로 둔다
+- 원본 페이지의 선언(capabilities)은 mcp(Dropbox 의 fetch 와 create_file)와 db(settings 는 소유자만 씀) 둘이다, Theme 판의 스크립트와 판의 꼴은 본문에 있어 공개 페이지에도 같은 글이 들어가지만 `window.claude` 가 없어 돌지 않는다
+- 이름 줄, 탭 줄, 탭 안 바로가기는 한 줄에 딱 맞지 않게 10px 쯤은 남긴다(브라우저마다 글자 폭이 조금씩 달라 이름이 두 줄로 넘어가는 것을 미리보기에서 봄, 이름 39px 에서 넓은 화면의 남는 폭 13px, 가장 적게 남는 곳은 360px 화면 About 바로가기의 10px), 점검(`tools/check_page.py` 의 SPARE)은 9.5px 을 기준으로 본다
 - 글자 크기는 본문 18px(520px 이하 17.5px)이고 인쇄는 0.74 배율이라 10pt 다, Computer Modern 은 글자 폭이 넓어 고치기 전보다 휴대폰에서 탭마다 4–9% 길다(390×844 화면에서 About 4.3 → 4.6화면, Research 6.3 → 6.6, Policy Reports 5.2 → 5.4, Other 6.2 → 6.7)
 
 ## 수정 이력
@@ -168,3 +183,4 @@
 - 2026-12-25(일곱 번째): HJ 확인 뒤 Presentations 와 Professional Service 두 절을 공개 페이지에도 넣음(여섯 번째 수정 때는 원본 페이지에만 초안으로 두었음), (1) Presentations 는 2024–2026년 10건을 연도별 한 줄로 적음, 2026년은 경제학 공동학술대회, 한국재정학회 추계학술대회, 연세대 인구와 인재 연구원 공동 학술정책포럼, 임금경제분석센터 신설 기념 세미나, 조선업 성과공유 토론회, 글로벌 우수 인재 전문가 토론회, 2025년은 한국재정학회 추계학술대회(HJ 가 알려 줘 프로그램으로 확인)와 연세대 인구와 인재 연구원 공동 학술포럼, 2024년은 서울대 국가미래전략원 공동 포럼과 국립창원대 공동 정책포럼, 프로그램과 결과보고로 발표자를 확인했고 2025년 연세대 포럼과 2024년 서울대 포럼은 프로그램에 세 사람이 함께 발표자로 올라 있어 직접 발표 여부는 HJ 확인 대기, 2025년 한국노동경제학회 하계학술대회는 프로그램에 토론자로만 올라 있어 Discussant 에만 둠, (2) 비공개 토론회 2건(2026-11-05 조선업 성과공유 토론회, 2026-11-23 글로벌 우수 인재 전문가 토론회)은 처음에 뺐다가 HJ 결정으로 이름만 넣음, 박사과정 때 발표는 Dropbox, 메일, 지원 서류에서 찾지 못해 비워 둠(2020년과 2021년 한국재정학회 추계학술대회 자료는 진행을 도운 기록이고 프로그램에 발표자로 나오지 않음), (3) Professional Service 의 Advisory 에 National Tax Service 와 Gallup Korea 를 더함(HJ 요청), (4) About 을 두 문단으로 줄임(HJ 선택), (5) 한국경제연구 41(3) 논문을 게재본 첫 쪽에 맞춤(국문 원제 "온누리상품권의 소비촉진 효과와 활성화 방안 연구", 영문 학술지 이름 Journal of Korean Economic Studies, KCI 주소 대신 게재본의 DOI), (6) Outstanding Paper Award 는 정식 이름이라 그대로 둠(HJ 확인), 수상 논문을 붙임: 2023년 줄에 운동경기부 논문(한국스포츠산업경영학회지 28(1)), 2024년 줄에 연구개발특구 논문(HJ 확인으로 두 편 가운데 뒤의 것, 시장경제연구 52(1)), 해와 논문의 짝은 HJ 가 말한 순서(운동부, 연구개발특구)대로 둔 것이라 HJ 확인 대기, (7) 탭 안 바로가기가 페이지 끝의 짧은 절을 제대로 표시하게 고침, 3절과 8절을 고침
 - 2026-12-25(여덟 번째): 글꼴과 색을 바꿈(HJ 요청: 글꼴은 TeX 꼴로, 민트색은 밝은 화면과 어두운 화면 모두에서 빼고 검정으로 맞춤), (1) 글꼴을 Newsreader, Source Sans 3, IBM Plex Mono, Noto Sans KR 에서 Computer Modern(CMU Serif), KaTeX_Typewriter, 나눔명조로 바꾸고 라벨을 작은 대문자로, 탭 안 바로가기를 기울임꼴로 적음, (2) 색을 강조색 없는 먹색 한 가지로 바꾸고 링크에 가는 밑줄을 둠, 인쇄 색도 검정으로, (3) 줄 제목을 보통 굵기로 바꿈, (4) PDF 의 쪽 아래 이름과 쪽 번호를 Arial 꼬리말에서 `@page` 여백 상자로 옮겨 본문 글꼴로 찍고 인쇄 배율을 0.78 에서 0.74 로 고침(9쪽 그대로), tools/build_pdf.py 의 글꼴 검사 목록과 꼬리말을 그에 맞춤, (5) 좁은 화면의 바로가기에서 Journal 을 감추고 번호는 넓은 화면에서만 보이게 함(글자 폭이 넓어져 한 줄에 들어가지 않았음), (6) Claude 검색용 설명 줄의 꼴 설명을 고침, 10절(글꼴과 색)을 더하고 8절, 9절을 고침, 본문 내용은 바꾸지 않음, 같은 날 이름 크기를 41px 에서 39px 로 줄임(41px 은 왼쪽 단 폭 272px 에 남는 폭 없이 맞아 Claude 안 미리보기에서 두 줄로 넘어감)
 - 2026-12-25(아홉 번째): HJ 요청 두 가지를 반영함, (1) 흐린 글자색을 없애 모든 글자를 글자색 하나로 맞춤(지금 보는 탭은 아래 줄, 바로가기는 밑줄로 표시, DOI 와 국문 줄과 연도 칸도 같은 색, PDF 도 같음), (2) 테마 색을 HJ 가 원본 페이지에서 직접 고를 수 있게 함: 색을 테마 여섯 색(밝은 화면과 어두운 화면의 바탕, 글자, 강조)으로 줄이고 나머지 색은 거기서 섞어 만들게 고침(옛 --muted, --faint, --surface, --accent-ink, --focus 는 없앰), 왼쪽 단에 Theme 판을 더하고(원본 페이지에서만 보임) 고른 색은 원본 페이지의 자료 저장소(db)에 둠, 원본 페이지 선언에 db 를 더함, 공개 페이지와 PDF 로 옮기는 tools/apply_theme.py 를 더함, 5절과 10절을 고침, 본문 내용은 바꾸지 않음, 같은 날 넓은 화면에서 Theme 판을 펴면 왼쪽 단이 창보다 길어져 Save 단추가 화면 밖에 놓이는 것을 고침(판을 편 동안 왼쪽 단이 그 자리에서 스크롤됨)
+- 2026-12-25(열 번째): HJ 요청 세 가지를 반영함, (1) Journal Articles 저자 줄의 본인 이름에서 굵은 글씨를 뺌, (2) Theme 판에서 Save 를 누르면 공개 페이지와 PDF 까지 따라가게 함: 판이 고른 색을 Dropbox 의 `/Research/working/_cv_theme` 에 요청 파일로 남기고(원본 페이지 선언의 Dropbox 도구에 create_file 을 더함, 폴더를 새로 만듦), 자동 반영(`tools/dropbox_sync.py`)이 가장 늦은 요청을 `tools/apply_theme.py` 의 기준으로 옮겨 `tools/theme_state.json` 에 적음, 대비가 4.5 에 못 미치는 색은 판에서 Save 가 눌리지 않게 함, `tools/sync_body.py` 가 저장소의 여섯 색을 그대로 두게 함, (3) 그동안 작업 공간에만 있던 점검 스크립트를 `tools/check_page.py` 하나로 묶어 저장소에 넣음: 기대값을 내용이 아니라 꼴에서 읽게 고쳐 쓰고 비공개 자료(논문 상태 기록)의 경로는 선택 인자로 뺌, 글꼴 주소에 닿지 않는 곳에서 쓰는 `tools/webfonts.py`(글꼴을 받아 화면에 물림)와 저장소 본문으로 원본 페이지 파일을 만드는 `tools/artifact_file.py` 를 더함, `tools/build_pdf.py` 의 `--local-fonts` 는 받아 둔 글꼴을 물려 찍는 뜻으로 바꿈, 그 밖에 점검에서 드러난 것 하나를 고침(휴대폰 About 탭에서 맨 아래에 있다가 맨 위로 한 번에 올라가면 바로가기 표시가 마지막 절에 남던 것, 첫 절보다 위에서는 첫 절을 표시), 저장소에 잘못 들어가 있던 `tools/__pycache__` 의 파일을 뺌, 1절, 5절, 6절, 7절, 8절, 9절, 10절을 고침, 본문 내용은 바꾸지 않음

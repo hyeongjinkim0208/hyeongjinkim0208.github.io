@@ -1,5 +1,6 @@
-# Dropbox 의 논문 상태 기록(_paper_status.json)이 바뀌면 CV 의 Working Papers 절을 맞춘다
-# 10분마다 돌도록 예약돼 있으나 GitHub 이 실제로는 몇 시간에 한 번만 돌린다(2026-12-25 확인), 급하면 Actions 탭에서 "Run workflow"(CV_갱신절차.md 7절)
+# Dropbox 의 논문 상태 기록(_paper_status.json)이 바뀌면 CV 의 Working Papers 절을 맞추고,
+# 원본 페이지의 Theme 판에서 저장한 색(Dropbox 의 _cv_theme 폴더에 남는 요청)이 있으면 테마 여섯 색도 맞춘다(CV_갱신절차.md 7절, 10절)
+# 10분마다 돌도록 예약돼 있으나 GitHub 이 실제로는 몇 시간에 한 번만 돌린다(2026-12-25 확인), 급하면 Actions 탭에서 "Run workflow"
 name: Sync Working Papers
 
 on:
@@ -25,23 +26,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Dropbox 에서 받아 Working Papers 절 만들기
+      - name: Dropbox 에서 받아 Working Papers 절과 테마 색 맞추기
         env:
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
         run: python3 tools/dropbox_sync.py pull "$RUNNER_TEMP/cv"
 
-      - name: 바뀌었으면 index.html 커밋
+      - name: 바뀌었으면 커밋
         run: |
-          if git diff --quiet -- index.html; then
-            echo "index.html 변경 없음"
+          if [ -z "$(git status --porcelain -- index.html tools/theme_state.json)" ]; then
+            echo "index.html, tools/theme_state.json 변경 없음"
             exit 0
           fi
+          message="$(cat "$RUNNER_TEMP/cv/commit_message" 2>/dev/null || true)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "CV: sync Working Papers with paper status ($(TZ=Asia/Seoul date +%F))"
+          git add index.html tools/theme_state.json
+          git commit -m "${message:-CV: sync ($(TZ=Asia/Seoul date +%F))}"
           git pull --rebase origin main
           git push origin HEAD:main
 
