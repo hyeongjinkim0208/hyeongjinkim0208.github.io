@@ -15,7 +15,7 @@
 </script>
 <!-- CV-BODY-START: 이 표시 사이는 원본 페이지 본문과 같게 유지 -->
 <title>Hyeongjin Kim</title>
-<meta name="claude:search" content="Curriculum vitae of Hyeongjin Kim, an applied microeconomist at the Migration Research and Training Centre (MRTC) in Korea. Four tabs (About, Research, Policy Reports, Other) hold his profile and education, journal articles and working papers, policy research reports, and past research projects, with contact details in a side rail. A quiet academic resume page set in Computer Modern, the typeface of TeX, in black on off-white with a dark counterpart; also an academic homepage or personal CV site.">
+<meta name="claude:search" content="Curriculum vitae of Hyeongjin Kim, an applied microeconomist at the Migration Research and Training Centre (MRTC) in Korea. Four tabs (About, Research, Policy Reports, Other) hold his profile and education, journal articles and working papers, policy research reports, and past research projects, with contact details in a side rail. A quiet academic resume page set in Computer Modern, the typeface of TeX, in black on off-white with a dark counterpart; also an academic homepage or personal CV site. Its master copy has a Theme panel for the page colours.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-500-roman.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-700-roman.woff2">
@@ -32,51 +32,30 @@
   @font-face { font-family: 'Computer Modern'; font-style: italic; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-700-italic.woff2') format('woff2'); }
   @font-face { font-family: 'Computer Modern Typewriter'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Typewriter-Regular.woff2') format('woff2'); }
   :root {
-    --bg: #F8F7F4;
-    --surface: #FFFFFF;
-    --ink: #1B1A18;
-    --muted: #5C5A55;
-    --faint: #8C8982;
-    --rule: #DCD9D2;
-    --rule-strong: #BEBAB1;
-    --accent: #1B1A18;
-    --accent-ink: #1B1A18;
-    --accent-soft: #EAE8E2;
-    --focus: #1B1A18;
+    /* Theme: three colours for the light screen and three for the dark one; every line and tint is mixed from them.
+       The master page can change them in its Theme panel; tools/apply_theme.py writes the chosen values on the next six lines. */
+    --l-bg: #F8F7F4;
+    --l-ink: #1B1A18;
+    --l-accent: #1B1A18;
+    --d-bg: #181715;
+    --d-ink: #EDE9E0;
+    --d-accent: #EDE9E0;
+    --bg: var(--l-bg);
+    --ink: var(--l-ink);
+    --accent: var(--l-accent);
+    --rule: color-mix(in srgb, var(--ink) 13%, var(--bg));
+    --rule-strong: color-mix(in srgb, var(--ink) 26%, var(--bg));
+    --underline: color-mix(in srgb, var(--ink) 50%, var(--bg));
+    --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--bg));
     --serif: 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, 'Times New Roman', serif;
     --tt: 'Computer Modern Typewriter', 'CMU Typewriter Text', 'LM Mono 10', 'Computer Modern', 'Courier New', monospace;
     --ko: 'Computer Modern', 'CMU Serif', 'LM Roman 10', 'Nanum Myeongjo', 'NanumMyeongjo', '나눔명조', 'Noto Serif KR', 'AppleMyungjo', 'Batang', serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #181715;
-      --surface: #211F1C;
-      --ink: #EDE9E0;
-      --muted: #B0AA9E;
-      --faint: #857F74;
-      --rule: #312F2B;
-      --rule-strong: #4A463F;
-      --accent: #EDE9E0;
-      --accent-ink: #EDE9E0;
-      --accent-soft: #2D2A26;
-      --focus: #EDE9E0;
-    }
+    :root:not([data-theme="light"]) { color-scheme: dark; --bg: var(--d-bg); --ink: var(--d-ink); --accent: var(--d-accent); }
   }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #181715;
-    --surface: #211F1C;
-    --ink: #EDE9E0;
-    --muted: #B0AA9E;
-    --faint: #857F74;
-    --rule: #312F2B;
-    --rule-strong: #4A463F;
-    --accent: #EDE9E0;
-    --accent-ink: #EDE9E0;
-    --accent-soft: #2D2A26;
-    --focus: #EDE9E0;
-  }
+  :root[data-theme="dark"] { color-scheme: dark; --bg: var(--d-bg); --ink: var(--d-ink); --accent: var(--d-accent); }
+  [hidden] { display: none !important; }
 
   * { box-sizing: border-box; }
   body {
@@ -88,9 +67,9 @@
     text-rendering: optimizeLegibility;
   }
   /* Links are told apart by a thin underline, so they still read as links where the accent is the text colour */
-  a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--underline); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   a:hover { text-decoration-color: currentColor; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
   h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
   p { margin: 0; }
   ul { margin: 0; padding: 0; list-style: none; }
@@ -124,7 +103,6 @@
   .name-ko {
     font-family: var(--ko);
     font-size: 16px;
-    color: var(--muted);
     margin-top: 8px;
   }
   .role {
@@ -132,14 +110,12 @@
     font-size: 17.5px;
     line-height: 1.4;
   }
-  .role .org { color: var(--muted); }
   /* Labels are set in small capitals */
   .kicker {
     font-size: 16.5px;
     line-height: 1.3;
     font-variant-caps: small-caps;
     letter-spacing: 0.06em;
-    color: var(--muted);
     margin-bottom: 9px;
   }
   .contact { display: flex; flex-direction: column; gap: 10px; }
@@ -152,7 +128,7 @@
     border-bottom: 1px solid var(--rule);
   }
   .contact li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .contact .lbl { display: block; font-size: 15px; font-style: italic; color: var(--muted); }
+  .contact .lbl { display: block; font-size: 15px; font-style: italic; }
   .contact .val { font-family: var(--tt); font-size: 15.5px; user-select: all; word-break: break-all; }
   .copy {
     font: 400 15px/1 var(--serif);
@@ -168,7 +144,7 @@
     white-space: nowrap;
   }
   .copy:hover { background: var(--accent-soft); border-color: var(--accent); }
-  .copy[data-done="1"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .copy[data-done="1"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
   .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .links a {
     font: 400 15px/1 var(--serif);
@@ -184,6 +160,36 @@
   }
   .links a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
   .print-only { display: none; }
+
+  /* ---------- Theme panel ---------- */
+  /* Shown only in the master page (it needs the page's own data store); the public page keeps it hidden */
+  .theme summary { cursor: pointer; margin-bottom: 0; }
+  .theme[open] summary { margin-bottom: 12px; }
+  .theme .btn {
+    font: 400 15px/1 var(--serif);
+    font-variant-caps: small-caps;
+    text-transform: lowercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    padding: 4px 9px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme .btn:hover:not(:disabled), .theme .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .theme .btn:disabled { opacity: 0.45; cursor: default; }
+  .th-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .th-row .lbl { font-size: 15px; font-style: italic; margin-right: 4px; }
+  .th-set { border: 0; border-top: 1px solid var(--rule); margin: 12px 0 0; padding: 10px 0 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 10px; }
+  .th-set .th-h { grid-column: 1 / -1; font-variant-caps: small-caps; letter-spacing: 0.06em; font-size: 16.5px; line-height: 1.3; }
+  .th-set label { font-size: 15px; font-style: italic; }
+  .th-set input[type="color"] { inline-size: 44px; block-size: 28px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 3px; background: transparent; cursor: pointer; }
+  .th-set output { font-family: var(--tt); font-size: 14px; }
+  .th-note { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.4; }
+  .theme .th-row + .th-row, .theme .th-set + .th-row { margin-top: 12px; }
+  #th-status { margin-top: 10px; }
 
   /* ---------- Tabs ---------- */
   /* One tab's sections show at a time; the script at the top of <main> says which section sits in which tab. */
@@ -215,20 +221,22 @@
     font-variant-caps: small-caps;
     letter-spacing: 0.06em;
     white-space: nowrap;
-    color: var(--muted);
+    color: var(--ink);
     padding: 13px 0 12px;
     text-decoration: none;
   }
-  .tabs a:hover { color: var(--ink); }
-  .tabs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+  /* The tab in view is marked by a line under it, the sub-link in view by an underline: there is no lighter text colour */
+  .tabs a:hover { box-shadow: inset 0 -2px 0 var(--rule-strong); }
+  .tabs a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
   .nav { gap: 22px; padding: 10px 0 12px; counter-reset: nav; }
-  .nav a { counter-increment: nav; font-size: 16px; font-style: italic; white-space: nowrap; color: var(--muted); text-decoration: none; }
-  .nav a .n { margin-right: 6px; font-size: 13.5px; font-style: normal; color: var(--faint); }
+  .nav a { counter-increment: nav; font-size: 16px; font-style: italic; white-space: nowrap; color: var(--ink); text-decoration: none; }
+  .nav a .n { display: inline-block; margin-right: 6px; font-size: 13.5px; font-style: normal; }
   .nav a .n::before { content: counter(nav, decimal-leading-zero); }
-  .nav a:hover, .nav a.active { color: var(--ink); }
-  .nav a.active .n { color: var(--accent); }
-  .tabbar a:focus-visible { outline: none; color: var(--accent-ink); background: var(--accent-soft); }
-  .updated { font-size: 15px; font-style: italic; color: var(--muted); }
+  .nav a:hover, .nav a.active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.32em; }
+  .nav a:hover { text-decoration-color: var(--underline); }
+  .nav a.active { text-decoration-color: var(--accent); }
+  .tabbar a:focus-visible { outline: none; color: var(--accent); background: var(--accent-soft); }
+  .updated { font-size: 15px; font-style: italic; }
 
   /* ---------- Main ---------- */
   .main { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
@@ -244,15 +252,14 @@
     justify-content: space-between;
     gap: 16px;
   }
-  .section h2 .count { font-size: 15.5px; font-weight: 400; color: var(--muted); white-space: nowrap; }
-  .note { font-size: 16.5px; color: var(--muted); margin-bottom: 20px; max-width: 66ch; }
+  .section h2 .count { font-size: 15.5px; font-weight: 400; white-space: nowrap; }
+  .note { font-size: 16.5px; margin-bottom: 20px; max-width: 66ch; }
   /* A small label that splits one list into groups (Working Papers: selected papers first) */
   .group {
     font-size: 16.5px;
     line-height: 1.3;
     font-variant-caps: small-caps;
     letter-spacing: 0.06em;
-    color: var(--muted);
     padding-top: 22px;
   }
   .group:first-child { padding-top: 0; }
@@ -268,7 +275,6 @@
     border: 1px solid var(--rule-strong);
     border-radius: 999px;
     color: var(--ink);
-    background: var(--surface);
   }
 
   /* year-ledger rows shared by every list */
@@ -285,15 +291,14 @@
   .row:last-child { border-bottom: 0; }
   .y {
     font-size: 16px;
-    color: var(--muted);
     white-space: nowrap;
   }
   .b { max-width: 70ch; display: flex; flex-direction: column; gap: 3px; }
   .t { font-weight: 400; line-height: 1.32; }
-  .t .me { color: var(--accent-ink); }
-  .meta { font-size: 16.5px; color: var(--muted); line-height: 1.36; }
+  .t .me { color: var(--accent); }
+  .meta { font-size: 16.5px; line-height: 1.36; }
   .meta em { font-style: italic; }
-  .ko { font-family: var(--ko); font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .ko { font-family: var(--ko); font-size: 14.5px; line-height: 1.5; }
   .auth { font-size: 17px; line-height: 1.36; }
   .auth .me { font-weight: 700; color: var(--ink); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
@@ -303,15 +308,13 @@
     font-variant-caps: small-caps;
     text-transform: lowercase;
     letter-spacing: 0.07em;
-    color: var(--accent-ink);
+    color: var(--accent);
     background: var(--accent-soft);
     padding: 2px 7px 4px;
     border-radius: 3px;
   }
-  .tag.plain { color: var(--muted); background: transparent; border: 1px solid var(--rule); }
+  .tag.plain { color: var(--ink); background: transparent; border: 1px solid var(--rule); }
   .doi { font-family: var(--tt); font-size: 14.5px; word-break: break-all; }
-  .doi a { color: var(--muted); }
-  .doi a:hover { color: var(--accent); }
 
   /* compact ledger for the project appendix */
   .row.compact { padding-block: 10px; }
@@ -324,7 +327,6 @@
     padding-top: 20px;
     border-top: 1px solid var(--rule);
     font-size: 15px;
-    color: var(--muted);
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
@@ -375,28 +377,15 @@
     size: A4;
     margin: 15mm 16mm 17mm;
     /* Running foot of the PDF copy: name on the left, page number on the right, in the text face */
-    @bottom-left { content: "Hyeongjin Kim \00B7  Curriculum Vitae"; font: 400 8.5pt/1 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, serif; letter-spacing: 0.04em; color: #696969; }
-    @bottom-right { content: counter(page) " / " counter(pages); font: 400 8.5pt/1 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, serif; color: #696969; }
+    @bottom-left { content: "Hyeongjin Kim \00B7  Curriculum Vitae"; font: 400 8.5pt/1 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, serif; letter-spacing: 0.04em; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 400 8.5pt/1 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, serif; }
   }
   @media print {
-    :root:not([data-print]), :root[data-theme="dark"] {
-      color-scheme: light;
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --ink: #111111;
-      --muted: #454545;
-      --faint: #696969;
-      --rule: #D9D9D9;
-      --rule-strong: #ADADAD;
-      --accent: #111111;
-      --accent-ink: #111111;
-      --accent-soft: #EFEFEF;
-      --focus: #111111;
-    }
+    :root:not([data-print]), :root[data-theme="dark"] { color-scheme: light; --bg: #FFFFFF; --ink: var(--l-ink); --accent: var(--l-accent); }
     html { scroll-behavior: auto; }
-    .tabbar, .copy, .links { display: none; }
+    .tabbar, .copy, .links, .theme { display: none; }
     a { text-decoration: none; }
-    .print-only { display: block; margin-top: 10px; font-family: var(--tt); font-size: 15px; color: var(--muted); }
+    .print-only { display: block; margin-top: 10px; font-family: var(--tt); font-size: 15px; }
     .page { max-width: none; padding: 0; zoom: 0.74; }
     .grid, .ledger, .prose { display: block; }
     .rail, .main { display: contents; }
@@ -456,6 +445,41 @@
           <a href="https://orcid.org/0009-0001-0714-5371" target="_blank" rel="noopener">ORCID</a>
         </div>
       </div>
+
+      <details class="theme" id="theme" hidden>
+        <summary class="kicker">Theme</summary>
+        <div class="th-row" role="group" aria-label="Preview">
+          <span class="lbl">Preview</span>
+          <button type="button" class="btn" data-view="light" aria-pressed="false">Light</button>
+          <button type="button" class="btn" data-view="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="btn" data-view="auto" aria-pressed="true">Auto</button>
+        </div>
+        <div class="th-set" role="group" aria-labelledby="th-l-h">
+          <p class="th-h" id="th-l-h">Light</p>
+          <label for="th-l-bg">Background</label><input type="color" id="th-l-bg"><output id="th-l-bg-out" for="th-l-bg"></output>
+          <label for="th-l-ink">Text</label><input type="color" id="th-l-ink"><output id="th-l-ink-out" for="th-l-ink"></output>
+          <label for="th-l-accent">Accent</label><input type="color" id="th-l-accent"><output id="th-l-accent-out" for="th-l-accent"></output>
+          <p class="th-note" id="th-l-note"></p>
+        </div>
+        <div class="th-set" role="group" aria-labelledby="th-d-h">
+          <p class="th-h" id="th-d-h">Dark</p>
+          <label for="th-d-bg">Background</label><input type="color" id="th-d-bg"><output id="th-d-bg-out" for="th-d-bg"></output>
+          <label for="th-d-ink">Text</label><input type="color" id="th-d-ink"><output id="th-d-ink-out" for="th-d-ink"></output>
+          <label for="th-d-accent">Accent</label><input type="color" id="th-d-accent"><output id="th-d-accent-out" for="th-d-accent"></output>
+          <p class="th-note" id="th-d-note"></p>
+        </div>
+        <div class="th-row" role="group" aria-label="Presets">
+          <span class="lbl">Presets</span>
+          <button type="button" class="btn" data-preset="ink">Ink</button>
+          <button type="button" class="btn" data-preset="navy">Navy</button>
+          <button type="button" class="btn" data-preset="brick">Brick</button>
+        </div>
+        <div class="th-row">
+          <button type="button" class="btn" id="th-save" disabled>Save</button>
+          <button type="button" class="btn" id="th-revert" disabled>Revert</button>
+        </div>
+        <p class="th-note" id="th-status" role="status"></p>
+      </details>
 
       <p class="updated">Last updated December 2026</p>
     </aside>
@@ -1442,6 +1466,141 @@
     }, function () {});
   })();
 </script>
+<script>
+  // Theme 판(원본 페이지 전용): 테마 여섯 색(밝은 화면과 어두운 화면의 바탕, 글자, 강조)을 고르고 이 페이지의 자료 저장소(settings/theme)에 둔다
+  // 공개 페이지에는 window.claude 가 없어 판이 감춰진 채이고, 스타일 머리에 적힌 여섯 값이 그대로 쓰인다
+  // 저장한 색을 공개 페이지와 PDF 에 옮기는 일은 tools/apply_theme.py 가 한다(CV_갱신절차.md 10절)
+  (function () {
+    var panel = document.getElementById('theme');
+    if (!panel) return;
+    var root = document.documentElement;
+    var KEYS = ['l-bg', 'l-ink', 'l-accent', 'd-bg', 'd-ink', 'd-accent'];
+    var PRESETS = {
+      ink: ['#F8F7F4', '#1B1A18', '#1B1A18', '#181715', '#EDE9E0', '#EDE9E0'],
+      navy: ['#F6F7F9', '#171B24', '#1F3F8A', '#131620', '#E8EAF0', '#A3B8F2'],
+      brick: ['#F8F6F4', '#1D1A19', '#8C3222', '#171616', '#ECE8E4', '#E59C86']
+    };
+    function hex(v) { v = String(v == null ? '' : v).trim(); return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : null; }
+    function same(a, b) { return KEYS.every(function (k) { return a[k] === b[k]; }); }
+    function lum(h) {
+      return [1, 3, 5].reduce(function (sum, i, n) {
+        var c = parseInt(h.substr(i, 2), 16) / 255;
+        return sum + [0.2126, 0.7152, 0.0722][n] * (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+      }, 0);
+    }
+    function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+    // 스타일에 적힌 값(공개 페이지의 색): 덮어쓰기 전에 읽어 둔다
+    var cs = getComputedStyle(root), baked = {}, cur = {}, saved = null, ref = null, busy = false, failed = '';
+    KEYS.forEach(function (k) { baked[k] = hex(cs.getPropertyValue('--' + k)) || '#000000'; cur[k] = baked[k]; });
+    var el = {}, out = {};
+    KEYS.forEach(function (k) { el[k] = document.getElementById('th-' + k); out[k] = document.getElementById('th-' + k + '-out'); });
+    var saveBtn = document.getElementById('th-save'), revertBtn = document.getElementById('th-revert'), statusEl = document.getElementById('th-status');
+
+    // 고른 색을 화면에 입힌다(스타일에 적힌 값과 같으면 덮어쓴 것을 걷어냄)
+    function paint() {
+      KEYS.forEach(function (k) {
+        if (cur[k] === baked[k]) root.style.removeProperty('--' + k); else root.style.setProperty('--' + k, cur[k]);
+      });
+    }
+    function show() {
+      KEYS.forEach(function (k) {
+        if (String(el[k].value).toUpperCase() !== cur[k]) el[k].value = cur[k].toLowerCase();
+        out[k].textContent = cur[k];
+      });
+      ['l', 'd'].forEach(function (s) {
+        var t = ratio(cur[s + '-ink'], cur[s + '-bg']), a = ratio(cur[s + '-accent'], cur[s + '-bg']);
+        document.getElementById('th-' + s + '-note').textContent = 'Contrast: text ' + t.toFixed(1) + ', accent ' + a.toFixed(1) + (Math.min(t, a) < 4.5 ? ' (low, hard to read)' : '');
+      });
+      var dirty = !same(cur, saved || baked);
+      saveBtn.disabled = busy || !dirty || !ref;
+      revertBtn.disabled = busy || !dirty;
+      statusEl.textContent = busy ? 'Saving…' : failed ? failed : dirty ? 'Not saved yet.'
+        : !saved ? 'Using the colours of the public page.'
+        : same(saved, baked) ? 'Saved. The public page uses the same colours.'
+        : 'Saved in this master page. The public page and the PDF change when Claude publishes the theme.';
+    }
+    function put(values) { KEYS.forEach(function (k, i) { cur[k] = values[i]; }); failed = ''; paint(); show(); }
+    function parse(d) {
+      var o = {}, src = { l: (d && d.light) || {}, d: (d && d.dark) || {} };
+      KEYS.forEach(function (k) { var p = k.split('-'); o[k] = hex(src[p[0]][p[1]]) || baked[k]; });
+      return o;
+    }
+    // 저장소의 값이 오면: 고치는 중이 아니면 그 값을 입히고, 고치는 중이면 고른 색을 그대로 둔다
+    function take(snap) {
+      var edited = !same(cur, saved || baked);
+      saved = snap && snap.exists ? parse(snap.data()) : null;
+      if (!edited) { var next = saved || baked; KEYS.forEach(function (k) { cur[k] = next[k]; }); paint(); }
+      show();
+    }
+    function save() {
+      if (!ref || busy || same(cur, saved || baked)) return;
+      var mine = {}; KEYS.forEach(function (k) { mine[k] = cur[k]; });
+      busy = true; failed = ''; show();
+      ref.set({
+        light: { bg: mine['l-bg'], ink: mine['l-ink'], accent: mine['l-accent'] },
+        dark: { bg: mine['d-bg'], ink: mine['d-ink'], accent: mine['d-accent'] },
+        savedAt: new Date().toISOString()
+      }).then(function () { busy = false; saved = mine; show(); }, function (e) {
+        busy = false;
+        failed = 'Could not save' + (e && e.code ? ' (' + e.code + ')' : '') + '. Only the owner of this page can change the theme.';
+        show();
+      });
+    }
+
+    // 미리보기: 이 방문 동안만 밝은 화면이나 어두운 화면으로 본다(화면이 정해 준 값은 Auto 로 되돌림)
+    var home, viewing = 'auto', ours = false;
+    function setTheme(v) {
+      if (v === null) { if (!root.hasAttribute('data-theme')) return; ours = true; root.removeAttribute('data-theme'); }
+      else { ours = true; root.setAttribute('data-theme', v); }
+    }
+    function view(which) {
+      if (home === undefined) home = root.getAttribute('data-theme');
+      setTheme(which === 'auto' ? home : which);
+      viewing = which;
+      if (which === 'auto') home = undefined;
+      press();
+    }
+    function press() {
+      Array.prototype.forEach.call(panel.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === viewing)); });
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (ours) { ours = false; return; }
+        home = undefined; viewing = 'auto'; press();  // 화면 쪽에서 바꿨으면 그쪽을 따른다
+      }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
+    panel.addEventListener('input', function (e) {
+      var k = e.target && e.target.id ? e.target.id.slice(3) : '';
+      var v = KEYS.indexOf(k) >= 0 && hex(e.target.value);
+      if (!v) return;
+      cur[k] = v; failed = ''; paint(); show();
+    });
+    panel.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button') : null;
+      if (!b || b.disabled) return;
+      if (b.hasAttribute('data-preset')) put(PRESETS[b.getAttribute('data-preset')]);
+      else if (b.hasAttribute('data-view')) view(b.getAttribute('data-view'));
+      else if (b === saveBtn) save();
+      else if (b === revertBtn) { var back = saved || baked; put(KEYS.map(function (k) { return back[k]; })); }
+    });
+
+    show();
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    window.claude.use('db').then(function (db) {
+      if (!db) return;
+      try { ref = db.doc('settings/theme'); } catch (e) { ref = null; return; }
+      panel.hidden = false;
+      show();
+      ref.onSnapshot(take, function (e) {
+        failed = 'The saved theme could not be read' + (e && e.code ? ' (' + e.code + ')' : '') + '.';
+        show();
+      });
+    }, function () {});
+  })();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 
 <!-- CV-BODY-END -->
 </body>
