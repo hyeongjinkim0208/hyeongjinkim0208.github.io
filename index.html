@@ -15,72 +15,83 @@
 </script>
 <!-- CV-BODY-START: 이 표시 사이는 원본 페이지 본문과 같게 유지 -->
 <title>Hyeongjin Kim</title>
-<meta name="claude:search" content="Curriculum vitae of Hyeongjin Kim, an applied microeconomist at the Migration Research and Training Centre (MRTC) in Korea. Four tabs (About, Research, Policy Reports, Other) hold his profile and education, journal articles and working papers, policy research reports, and past research projects, with contact details in a side rail. A quiet academic resume page with serif headings on an off-white background; also an academic homepage or personal CV site.">
+<meta name="claude:search" content="Curriculum vitae of Hyeongjin Kim, an applied microeconomist at the Migration Research and Training Centre (MRTC) in Korea. Four tabs (About, Research, Policy Reports, Other) hold his profile and education, journal articles and working papers, policy research reports, and past research projects, with contact details in a side rail. A quiet academic resume page set in Computer Modern, the typeface of TeX, in black on off-white with a dark counterpart; also an academic homepage or personal CV site.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-500-roman.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-700-roman.woff2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo&display=swap">
 <style>
+  /* Type: Computer Modern, the text face of TeX, for the whole page, as in a LaTeX document.
+     Labels are its small capitals, addresses its typewriter face, Korean lines a myeongjo.
+     The upright text face carries weight 500 in the font files and is declared here as the normal weight. */
+  @font-face { font-family: 'Computer Modern'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-500-roman.woff2') format('woff2'); }
+  @font-face { font-family: 'Computer Modern'; font-style: italic; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-500-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Computer Modern'; font-style: normal; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-700-roman.woff2') format('woff2'); }
+  @font-face { font-family: 'Computer Modern'; font-style: italic; font-weight: 700; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/fonts/cmu-serif-700-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Computer Modern Typewriter'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Typewriter-Regular.woff2') format('woff2'); }
   :root {
-    --bg: #F6F7F5;
+    --bg: #F8F7F4;
     --surface: #FFFFFF;
-    --ink: #1A222B;
-    --muted: #5E6A74;
-    --faint: #8B959D;
-    --rule: #D8DDDD;
-    --rule-strong: #B9C2C4;
-    --accent: #1C6B75;
-    --accent-ink: #134C54;
-    --accent-soft: #E0EEF0;
-    --focus: #1C6B75;
-    --display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-    --body: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
-    --ko: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --ink: #1B1A18;
+    --muted: #5C5A55;
+    --faint: #8C8982;
+    --rule: #DCD9D2;
+    --rule-strong: #BEBAB1;
+    --accent: #1B1A18;
+    --accent-ink: #1B1A18;
+    --accent-soft: #EAE8E2;
+    --focus: #1B1A18;
+    --serif: 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, 'Times New Roman', serif;
+    --tt: 'Computer Modern Typewriter', 'CMU Typewriter Text', 'LM Mono 10', 'Computer Modern', 'Courier New', monospace;
+    --ko: 'Computer Modern', 'CMU Serif', 'LM Roman 10', 'Nanum Myeongjo', 'NanumMyeongjo', '나눔명조', 'Noto Serif KR', 'AppleMyungjo', 'Batang', serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg: #131719;
-      --surface: #1B2124;
-      --ink: #E5E9EB;
-      --muted: #9AA5AC;
-      --faint: #6F7B83;
-      --rule: #2A3337;
-      --rule-strong: #3B474D;
-      --accent: #74C5CC;
-      --accent-ink: #9AD8DD;
-      --accent-soft: #16333A;
-      --focus: #74C5CC;
+      --bg: #181715;
+      --surface: #211F1C;
+      --ink: #EDE9E0;
+      --muted: #B0AA9E;
+      --faint: #857F74;
+      --rule: #312F2B;
+      --rule-strong: #4A463F;
+      --accent: #EDE9E0;
+      --accent-ink: #EDE9E0;
+      --accent-soft: #2D2A26;
+      --focus: #EDE9E0;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #131719;
-    --surface: #1B2124;
-    --ink: #E5E9EB;
-    --muted: #9AA5AC;
-    --faint: #6F7B83;
-    --rule: #2A3337;
-    --rule-strong: #3B474D;
-    --accent: #74C5CC;
-    --accent-ink: #9AD8DD;
-    --accent-soft: #16333A;
-    --focus: #74C5CC;
+    --bg: #181715;
+    --surface: #211F1C;
+    --ink: #EDE9E0;
+    --muted: #B0AA9E;
+    --faint: #857F74;
+    --rule: #312F2B;
+    --rule-strong: #4A463F;
+    --accent: #EDE9E0;
+    --accent-ink: #EDE9E0;
+    --accent-soft: #2D2A26;
+    --focus: #EDE9E0;
   }
 
   * { box-sizing: border-box; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
     text-rendering: optimizeLegibility;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* Links are told apart by a thin underline, so they still read as links where the accent is the text colour */
+  a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-color: currentColor; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
-  h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+  h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
   p { margin: 0; }
   ul { margin: 0; padding: 0; list-style: none; }
 
@@ -106,31 +117,30 @@
     gap: 28px;
   }
   .name {
-    font-family: var(--display);
-    font-size: 40px;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    font-weight: 500;
+    font-size: 41px;
+    line-height: 1.08;
+    font-weight: 400;
   }
   .name-ko {
     font-family: var(--ko);
-    font-size: 15px;
+    font-size: 16px;
     color: var(--muted);
     margin-top: 8px;
   }
   .role {
     margin-top: 14px;
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 17.5px;
+    line-height: 1.4;
   }
   .role .org { color: var(--muted); }
+  /* Labels are set in small capitals */
   .kicker {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 10px;
+    font-size: 16.5px;
+    line-height: 1.3;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 9px;
   }
   .contact { display: flex; flex-direction: column; gap: 10px; }
   .contact li {
@@ -142,17 +152,18 @@
     border-bottom: 1px solid var(--rule);
   }
   .contact li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .contact .lbl { display: block; font-size: 12.5px; color: var(--faint); }
-  .contact .val { font-family: var(--mono); font-size: 13.5px; user-select: all; word-break: break-all; }
+  .contact .lbl { display: block; font-size: 15px; font-style: italic; color: var(--muted); }
+  .contact .val { font-family: var(--tt); font-size: 15.5px; user-select: all; word-break: break-all; }
   .copy {
-    font: 500 11.5px/1 var(--mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 400 15px/1 var(--serif);
+    font-variant-caps: small-caps;
+    text-transform: lowercase;
+    letter-spacing: 0.07em;
     color: var(--accent);
     background: transparent;
     border: 1px solid var(--rule-strong);
     border-radius: 3px;
-    padding: 6px 9px;
+    padding: 4px 9px 6px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -160,13 +171,14 @@
   .copy[data-done="1"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
   .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .links a {
-    font: 500 11.5px/1 var(--mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 400 15px/1 var(--serif);
+    font-variant-caps: small-caps;
+    text-transform: lowercase;
+    letter-spacing: 0.07em;
     color: var(--accent);
     border: 1px solid var(--rule-strong);
     border-radius: 3px;
-    padding: 8px 10px;
+    padding: 6px 10px 8px;
     white-space: nowrap;
     text-decoration: none;
   }
@@ -198,35 +210,33 @@
   .tabs::-webkit-scrollbar, .nav::-webkit-scrollbar { display: none; }
   .tabs { gap: 30px; box-shadow: inset 0 -1px 0 var(--rule-strong); }
   .tabs a {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 18px;
+    line-height: 1.3;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
     white-space: nowrap;
     color: var(--muted);
-    padding: 16px 0 14px;
+    padding: 13px 0 12px;
     text-decoration: none;
   }
   .tabs a:hover { color: var(--ink); }
   .tabs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
-  .nav { gap: 22px; padding: 11px 0 13px; counter-reset: nav; }
-  .nav a { counter-increment: nav; font-size: 14.5px; white-space: nowrap; color: var(--muted); text-decoration: none; }
-  .nav a .n { margin-right: 7px; font-family: var(--mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .nav { gap: 22px; padding: 10px 0 12px; counter-reset: nav; }
+  .nav a { counter-increment: nav; font-size: 16px; font-style: italic; white-space: nowrap; color: var(--muted); text-decoration: none; }
+  .nav a .n { margin-right: 6px; font-size: 13.5px; font-style: normal; color: var(--faint); }
   .nav a .n::before { content: counter(nav, decimal-leading-zero); }
   .nav a:hover, .nav a.active { color: var(--ink); }
   .nav a.active .n { color: var(--accent); }
   .tabbar a:focus-visible { outline: none; color: var(--accent-ink); background: var(--accent-soft); }
-  .updated { font-size: 13px; color: var(--faint); }
+  .updated { font-size: 15px; font-style: italic; color: var(--muted); }
 
   /* ---------- Main ---------- */
   .main { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
   .section { scroll-margin-top: calc(var(--bar-h, 92px) + 18px); }
   .section h2 {
-    font-family: var(--display);
-    font-size: 27px;
+    font-size: 25px;
     line-height: 1.15;
-    padding-bottom: 12px;
+    padding-bottom: 11px;
     margin-bottom: 22px;
     border-bottom: 1px solid var(--rule-strong);
     display: flex;
@@ -234,26 +244,27 @@
     justify-content: space-between;
     gap: 16px;
   }
-  .section h2 .count { font-family: var(--mono); font-size: 12px; color: var(--faint); font-weight: 400; font-variant-numeric: tabular-nums; }
-  .note { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; max-width: 66ch; }
+  .section h2 .count { font-size: 15.5px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .note { font-size: 16.5px; color: var(--muted); margin-bottom: 20px; max-width: 66ch; }
   /* A small label that splits one list into groups (Working Papers: selected papers first) */
   .group {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--faint);
+    font-size: 16.5px;
+    line-height: 1.3;
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+    color: var(--muted);
     padding-top: 22px;
   }
   .group:first-child { padding-top: 0; }
 
-  .prose { max-width: 66ch; display: flex; flex-direction: column; gap: 14px; font-size: 17.5px; }
-  .prose .lede { font-family: var(--display); font-size: 22px; line-height: 1.35; font-weight: 400; }
+  .prose { max-width: 66ch; display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.5; }
+  .prose .lede { font-size: 23px; line-height: 1.36; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .chip {
-    font-size: 14px;
-    padding: 5px 11px;
+    font-size: 16px;
+    line-height: 1.4;
+    padding: 3px 12px 5px;
     border: 1px solid var(--rule-strong);
     border-radius: 999px;
     color: var(--ink);
@@ -266,53 +277,54 @@
     display: grid;
     grid-template-columns: 7em minmax(0, 1fr);
     column-gap: 20px;
-    padding-block: 14px;
+    align-items: baseline;
+    padding-block: 13px;
     border-bottom: 1px solid var(--rule);
   }
   .row:first-child { padding-top: 0; }
   .row:last-child { border-bottom: 0; }
   .y {
-    font-family: var(--mono);
-    font-size: 12.5px;
+    font-size: 16px;
     color: var(--muted);
-    padding-top: 4px;
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .b { max-width: 70ch; display: flex; flex-direction: column; gap: 4px; }
-  .t { font-weight: 600; line-height: 1.4; }
+  .b { max-width: 70ch; display: flex; flex-direction: column; gap: 3px; }
+  .t { font-weight: 400; line-height: 1.32; }
   .t .me { color: var(--accent-ink); }
-  .meta { font-size: 15px; color: var(--muted); line-height: 1.45; }
+  .meta { font-size: 16.5px; color: var(--muted); line-height: 1.36; }
   .meta em { font-style: italic; }
-  .ko { font-family: var(--ko); font-size: 13.5px; color: var(--faint); line-height: 1.5; }
-  .auth { font-size: 15.5px; line-height: 1.45; }
-  .auth .me { font-weight: 600; color: var(--ink); }
+  .ko { font-family: var(--ko); font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .auth { font-size: 17px; line-height: 1.36; }
+  .auth .me { font-weight: 700; color: var(--ink); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .tag {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 14.5px;
+    line-height: 1;
+    font-variant-caps: small-caps;
+    text-transform: lowercase;
+    letter-spacing: 0.07em;
     color: var(--accent-ink);
     background: var(--accent-soft);
-    padding: 3px 7px;
+    padding: 2px 7px 4px;
     border-radius: 3px;
   }
   .tag.plain { color: var(--muted); background: transparent; border: 1px solid var(--rule); }
-  .doi { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+  .doi { font-family: var(--tt); font-size: 14.5px; word-break: break-all; }
+  .doi a { color: var(--muted); }
+  .doi a:hover { color: var(--accent); }
 
   /* compact ledger for the project appendix */
   .row.compact { padding-block: 10px; }
   .row.compact .b { gap: 2px; }
   .row.compact .t { font-weight: 400; }
-  .row.compact .meta { font-size: 14px; }
+  .row.compact .meta { font-size: 15.5px; }
 
   footer {
     margin-top: 72px;
     padding-top: 20px;
     border-top: 1px solid var(--rule);
-    font-size: 13.5px;
-    color: var(--faint);
+    font-size: 15px;
+    color: var(--muted);
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
@@ -325,49 +337,67 @@
     .rail, .main { display: contents; }
     .rail > * { min-width: 0; margin-bottom: 22px; }
     .rail > .updated { margin-bottom: 36px; }
-    .name { font-size: 34px; }
+    .name { font-size: 36px; }
     .tabbar { order: -1; margin-bottom: 26px; }
     .main > .section { margin-bottom: 44px; }
   }
   @media screen and (max-width: 880px) {
     html[data-tab]:not([data-tab="about"]) .rail > * { display: none; }
   }
+  /* Narrower than a full desktop column: the sub-links drop their numbers so that they stay on one line */
+  @media (max-width: 1040px) {
+    .nav { gap: 16px; }
+    .nav a .n { display: none; }
+  }
   @media (max-width: 520px) {
-    .row { grid-template-columns: 1fr; row-gap: 4px; }
-    .y { padding-top: 0; }
-    .section h2 { font-size: 24px; }
-    .prose .lede { font-size: 20px; }
-    .tabs { gap: 20px; }
-    .tabs a { font-size: 12px; letter-spacing: 0.08em; padding: 15px 0 13px; }
-    .nav { gap: 16px; padding: 10px 0 12px; }
-    .nav a { font-size: 13.5px; }
-    .nav a .n, .nav a .wide { display: none; }
+    body { font-size: 17.5px; }
+    .row { grid-template-columns: 1fr; row-gap: 2px; padding-block: 12px; }
+    .section h2 { font-size: 23px; }
+    .prose { font-size: 18px; }
+    .prose .lede { font-size: 20.5px; }
+    .meta { font-size: 16px; }
+    .auth { font-size: 16.5px; }
+    .ko { font-size: 14px; }
+    .tabs { gap: 15px; }
+    .tabs a { font-size: 15.5px; letter-spacing: 0.02em; padding: 12px 0 11px; }
+    .nav { gap: 12px; padding: 9px 0 11px; }
+    .nav a { font-size: 14.5px; }
+    .nav a .wide { display: none; }
   }
   @media (max-width: 380px) {
-    .tabs { gap: 14px; }
-    .tabs a { letter-spacing: 0.05em; }
+    .tabs { gap: 12px; }
+    .tabs a { font-size: 14.5px; }
+    .nav { gap: 11px; }
+    .nav a { font-size: 13.5px; }
   }
   /* Print, and the PDF copy made by tools/build_pdf.py: one column on A4 at a smaller scale, every section in page order, light colours whatever the screen theme */
-  @page { size: A4; margin: 15mm 16mm 17mm; }
+  @page {
+    size: A4;
+    margin: 15mm 16mm 17mm;
+    /* Running foot of the PDF copy: name on the left, page number on the right, in the text face */
+    @bottom-left { content: "Hyeongjin Kim \00B7  Curriculum Vitae"; font: 400 8.5pt/1 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, serif; letter-spacing: 0.04em; color: #696969; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 400 8.5pt/1 'Computer Modern', 'CMU Serif', 'LM Roman 10', Georgia, serif; color: #696969; }
+  }
   @media print {
     :root:not([data-print]), :root[data-theme="dark"] {
       color-scheme: light;
       --bg: #FFFFFF;
       --surface: #FFFFFF;
-      --ink: #14191E;
-      --muted: #4A545C;
-      --faint: #6A747C;
-      --rule: #D8DDDD;
-      --rule-strong: #AEB7BA;
-      --accent: #134C54;
-      --accent-ink: #134C54;
-      --accent-soft: #EEF4F5;
-      --focus: #134C54;
+      --ink: #111111;
+      --muted: #454545;
+      --faint: #696969;
+      --rule: #D9D9D9;
+      --rule-strong: #ADADAD;
+      --accent: #111111;
+      --accent-ink: #111111;
+      --accent-soft: #EFEFEF;
+      --focus: #111111;
     }
     html { scroll-behavior: auto; }
     .tabbar, .copy, .links { display: none; }
-    .print-only { display: block; margin-top: 10px; font-family: var(--mono); font-size: 13.5px; color: var(--muted); }
-    .page { max-width: none; padding: 0; zoom: 0.78; }
+    a { text-decoration: none; }
+    .print-only { display: block; margin-top: 10px; font-family: var(--tt); font-size: 15px; color: var(--muted); }
+    .page { max-width: none; padding: 0; zoom: 0.74; }
     .grid, .ledger, .prose { display: block; }
     .rail, .main { display: contents; }
     .rail > * { margin-bottom: 20px; }
@@ -477,7 +507,7 @@
           <a href="#education"><span class="n"></span>Education</a>
           <a href="#honors"><span class="n"></span>Honors<span class="wide"> &amp; Grants</span></a>
           <a href="#service"><span class="n"></span>Service</a>
-          <a href="#publications"><span class="n"></span>Journal Articles</a>
+          <a href="#publications"><span class="n"></span><span class="wide">Journal </span>Articles</a>
           <a href="#working-papers"><span class="n"></span>Working Papers</a>
           <a href="#work-in-progress"><span class="n"></span>Work in Progress</a>
           <a href="#presentations"><span class="n"></span>Talks</a>

@@ -111,18 +111,31 @@
 - 주소 끝에 탭 이름(#about, #research, #policy, #other)이나 절 이름(#working-papers 등)을 붙이면 그 탭과 절이 바로 열린다
 - 탭 안 바로가기는 창 위에서 20–30% 자리를 지나는 절을 지금 보는 절로 표시한다, 페이지 끝에서는 짧은 마지막 절(Presentations, Professional Service)이 그 자리까지 올라오지 못하므로 주소에 적힌 절이 화면에 보이면 그 절을, 아니면 그 탭의 마지막 절을 표시한다(2026-12-25, 두 절을 더한 뒤 앞 절이 표시되던 것을 고침)
 - 인쇄할 때와 스크립트가 돌지 않는 화면에서는 탭과 관계없이 모든 절이 보인다
-- 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다, Presentations 절은 Talks, Professional Service 절은 Service 로 줄여 적는다(휴대폰에서 바로가기가 한 줄에 다 들어가게)
+- 탭 안 바로가기의 이름은 탭 이름과 겹치지 않게 About 절은 Overview, Policy Research Reports 절은 Reports 로 적는다, Presentations 절은 Talks, Professional Service 절은 Service 로 줄여 적는다(휴대폰에서 바로가기가 한 줄에 다 들어가게), 좁은 화면(520px 이하)에서는 Honors & Grants 의 & Grants 와 Journal Articles 의 Journal 을 감춘다(`.wide`), 바로가기 앞의 번호는 넓은 화면(1040px 초과)에서만 보인다
 - Other 탭은 Other Research Projects 절을 담는다, 지금 경력에서 비중이 낮은 내용이라 Projects 대신 Other 로 부른다(HJ 결정 2026-12-25)
 
 ## 9. PDF 판
 
 - 파일은 GitHub Release `cv-pdf` 의 `Hyeongjin_Kim_CV.pdf` 이고 주소는 https://github.com/hyeongjinkim0208/hyeongjinkim0208.github.io/releases/download/cv-pdf/Hyeongjin_Kim_CV.pdf 이다, 페이지 왼쪽의 Download CV (PDF) 단추가 이 주소를 가리킨다(원본 페이지 안에서는 인쇄와 내려받기가 막혀 있어 같은 단추가 공개 판 PDF 를 새 창으로 연다)
 - PDF 는 git 에 넣지 않는다(.gitignore), Working Papers 가 바뀔 때마다 다시 찍히므로 한 번에 0.5MB 남짓이라 저장소에 쌓으면 해마다 수백 MB 까지 늘 수 있다, Release 의 파일을 바꿔 끼우는 방식이라 주소는 늘 같다
-- 꼴은 index.html 의 `@page` 와 `@media print` 가 정한다: A4, 한 단, 0.78 배율, 탭과 관계없이 모든 절을 페이지 순서대로, 화면이 어두운 색이어도 밝은 색, 탭 줄과 Copy 단추와 링크 단추는 감추고 이름 아래에 누리집 주소와 ORCID 한 줄을 보인다, 줄 하나(.row)는 쪽 사이에서 갈라지지 않는다, 브라우저에서 바로 인쇄해도 같은 꼴이다
-- 찍기는 `tools/build_pdf.py`(Playwright 로 Chrome 을 띄워 인쇄, 쪽 아래에 이름과 쪽 번호)가 하고, 누리집 글꼴이 다 내려오지 않으면 실패로 끝낸다
+- 꼴은 index.html 의 `@page` 와 `@media print` 가 정한다: A4, 한 단, 0.74 배율(본문이 10pt 가 되는 값), 탭과 관계없이 모든 절을 페이지 순서대로, 화면이 어두운 색이어도 밝은 색, 탭 줄과 Copy 단추와 링크 단추는 감추고 이름 아래에 누리집 주소와 ORCID 한 줄을 보인다, 줄 하나(.row)는 쪽 사이에서 갈라지지 않는다, 쪽 아래의 이름과 쪽 번호도 `@page` 의 여백 상자(@bottom-left, @bottom-right)가 본문과 같은 글꼴로 그린다, 브라우저에서 바로 인쇄해도 같은 꼴이다
+- 찍기는 `tools/build_pdf.py`(Playwright 로 Chrome 을 띄워 인쇄, 머리말과 꼬리말은 따로 넣지 않음, 여백 상자를 그리려면 Chrome 131 이상)가 하고, 누리집 글꼴(10절)이 다 내려오지 않으면 실패로 끝낸다
 - 올리기는 `tools/publish_pdf.sh` 가 한다: index.html 의 지문(sha256)이 Release 의 `source.sha256` 과 같으면 아무것도 하지 않고, 다르면 다시 찍어 두 파일을 바꿔 끼운다, Release 가 없으면 만든다
 - 도는 때: index.html 이나 두 스크립트가 main 에 올라올 때(`.github/workflows/build-pdf.yml`), Working Papers 자동 반영의 마지막 단계(Actions 가 한 push 는 다른 워크플로를 깨우지 않아 따로 부름), Actions 탭 Build CV PDF 의 Run workflow
 - 절을 더하거나 꼴을 바꾼 뒤에는 PDF 를 내려받아 쪽 나눔과 글꼴을 한 번 본다, 컴퓨터에서 미리 찍어 보려면 `pip install playwright` 뒤 `python3 tools/build_pdf.py`(글꼴을 깔아 두고 찍을 때는 `--local-fonts`)
+
+## 10. 글꼴과 색
+
+- 글꼴은 TeX 의 Computer Modern 한 벌이다(HJ 결정 2026-12-25): 본문과 제목은 CMU Serif(보통, 기울임, 굵게), 라벨(탭, Contact 같은 작은 머리, 묶음 이름, 단추)은 같은 글꼴의 작은 대문자, 전자우편과 전화번호와 DOI 는 타자기체, 국문 줄은 나눔명조이고 그 안의 숫자와 로마자는 Computer Modern 이다
+- 글꼴 파일은 본문 머리의 `@font-face` 다섯 줄이 판 번호를 붙여 부른다: jsDelivr 의 `computer-modern@0.1.3`(CMU Serif 네 벌)과 `katex@0.16.22`(KaTeX_Typewriter), 나눔명조는 Google Fonts 이다, 판 번호를 붙이지 않은 주소는 쓰지 않는다
+- CMU Serif 는 TrueType 윤곽 파일을 쓴다, CFF 윤곽 파일(@fontsource/cmu-serif)은 Chrome 이 PDF 에 Type 3 로 싣는 것을 확인했다(2026-12-25), 글꼴을 바꿀 때는 PDF 의 글꼴 목록에 Type 3 가 없는지 본다
+- 글꼴을 바꾸면 `tools/build_pdf.py` 의 FONTS(내려받기 검사 목록)와 `@page` 여백 상자의 글꼴 이름도 같이 고친다
+- 작은 대문자는 글꼴의 smcp 기능으로 나온다(`font-variant-caps: small-caps`), 단추처럼 대문자가 섞인 라벨은 `text-transform: lowercase` 를 같이 쓴다(글꼴의 c2sc 표에 대문자 I 가 없어 all-small-caps 로는 I 만 크게 나옴)
+- 줄 제목(.t)은 보통 굵기이고 저자 줄의 본인 이름만 굵다, 절 제목(h2)은 굵다
+- 색은 강조색 없이 글자색 하나다(HJ 결정 2026-12-25, 민트색을 빼고 검정으로, 어두운 화면도 그에 맞춤): 밝은 화면은 종이색 바탕(#F8F7F4)에 먹색 글자(#1B1A18), 어두운 화면은 그 반전(바탕 #181715, 글자 #EDE9E0), 인쇄와 PDF 는 흰 바탕에 검정(#111111)이다
+- 링크는 색 대신 가는 밑줄로 알아보게 한다(인쇄에서는 밑줄을 뺌), DOI 줄은 흐린 글자색이다
+- 색을 다시 넣으려면 `--accent`, `--accent-ink`, `--accent-soft`, `--focus` 네 값만 바꾼다, 같은 값이 네 곳(밝은 화면, 어두운 화면 두 곳, 인쇄)에 있다
+- 글자 크기는 본문 18px(520px 이하 17.5px)이고 인쇄는 0.74 배율이라 10pt 다, Computer Modern 은 글자 폭이 넓어 고치기 전보다 휴대폰에서 탭마다 4–9% 길다(390×844 화면에서 About 4.3 → 4.6화면, Research 6.3 → 6.6, Policy Reports 5.2 → 5.4, Other 6.2 → 6.7)
 
 ## 수정 이력
 
@@ -147,3 +160,4 @@
 - 2026-12-25(다섯 번째): Claude 앱처럼 화면 위 표시줄 아래까지 페이지가 그려지는 곳에서, 고정된 탭 줄 위 틈으로 본문 글자가 비쳐 보이던 것을 가림(`.tabbar::before`, HJ 가 휴대폰 화면으로 알려 줌)
 - 2026-12-25(여섯 번째): CV 검토 뒤 HJ 결정으로 고침, (1) Working Papers 의 학술지 이름은 수정 요청부터 보이고 Submitted 와 Under review 는 연도 칸의 상태만 보임(투고 연월도 뺌), (2) 대표작 세 편(park, thresholds, zone_cross)을 Selected 묶음으로 앞에 두고 요약은 붙이지 않음, 절 머리에 초고 요청 안내를 둠, (3) _cv_entries.json 의 overrides 에 reallocation, manuprotection 의 Title Case 제목과 fireworks_rct 의 가제, lp 의 저자 표기(이름을 다 적음)를 더하고 featured 를 새로 둠, (4) DOI 가 없던 학술지 논문 세 편에 링크를 더함(한국스포츠산업경영학회지는 게재본 첫 쪽의 DOI, 재정학연구와 한국경제연구는 KCI 화면), (5) 왼쪽에 PDF 판 단추와 ORCID 단추를 더하고 PDF 판을 Actions 가 찍어 Release 에 올리게 함(9절), 인쇄 꼴을 A4 한 단으로 다듬음, (6) 자동 반영이 10분이 아니라 실제로는 4–7시간에 한 번 도는 것을 실행 기록으로 확인해 5절, 7절의 설명을 고침, 1절, 3절, 4절, 5절, 7절을 고치고 9절을 더함
 - 2026-12-25(일곱 번째): HJ 확인 뒤 Presentations 와 Professional Service 두 절을 공개 페이지에도 넣음(여섯 번째 수정 때는 원본 페이지에만 초안으로 두었음), (1) Presentations 는 2024–2026년 10건을 연도별 한 줄로 적음, 2026년은 경제학 공동학술대회, 한국재정학회 추계학술대회, 연세대 인구와 인재 연구원 공동 학술정책포럼, 임금경제분석센터 신설 기념 세미나, 조선업 성과공유 토론회, 글로벌 우수 인재 전문가 토론회, 2025년은 한국재정학회 추계학술대회(HJ 가 알려 줘 프로그램으로 확인)와 연세대 인구와 인재 연구원 공동 학술포럼, 2024년은 서울대 국가미래전략원 공동 포럼과 국립창원대 공동 정책포럼, 프로그램과 결과보고로 발표자를 확인했고 2025년 연세대 포럼과 2024년 서울대 포럼은 프로그램에 세 사람이 함께 발표자로 올라 있어 직접 발표 여부는 HJ 확인 대기, 2025년 한국노동경제학회 하계학술대회는 프로그램에 토론자로만 올라 있어 Discussant 에만 둠, (2) 비공개 토론회 2건(2026-11-05 조선업 성과공유 토론회, 2026-11-23 글로벌 우수 인재 전문가 토론회)은 처음에 뺐다가 HJ 결정으로 이름만 넣음, 박사과정 때 발표는 Dropbox, 메일, 지원 서류에서 찾지 못해 비워 둠(2020년과 2021년 한국재정학회 추계학술대회 자료는 진행을 도운 기록이고 프로그램에 발표자로 나오지 않음), (3) Professional Service 의 Advisory 에 National Tax Service 와 Gallup Korea 를 더함(HJ 요청), (4) About 을 두 문단으로 줄임(HJ 선택), (5) 한국경제연구 41(3) 논문을 게재본 첫 쪽에 맞춤(국문 원제 "온누리상품권의 소비촉진 효과와 활성화 방안 연구", 영문 학술지 이름 Journal of Korean Economic Studies, KCI 주소 대신 게재본의 DOI), (6) Outstanding Paper Award 는 정식 이름이라 그대로 둠(HJ 확인), 수상 논문을 붙임: 2023년 줄에 운동경기부 논문(한국스포츠산업경영학회지 28(1)), 2024년 줄에 연구개발특구 논문(HJ 확인으로 두 편 가운데 뒤의 것, 시장경제연구 52(1)), 해와 논문의 짝은 HJ 가 말한 순서(운동부, 연구개발특구)대로 둔 것이라 HJ 확인 대기, (7) 탭 안 바로가기가 페이지 끝의 짧은 절을 제대로 표시하게 고침, 3절과 8절을 고침
+- 2026-12-25(여덟 번째): 글꼴과 색을 바꿈(HJ 요청: 글꼴은 TeX 꼴로, 민트색은 밝은 화면과 어두운 화면 모두에서 빼고 검정으로 맞춤), (1) 글꼴을 Newsreader, Source Sans 3, IBM Plex Mono, Noto Sans KR 에서 Computer Modern(CMU Serif), KaTeX_Typewriter, 나눔명조로 바꾸고 라벨을 작은 대문자로, 탭 안 바로가기를 기울임꼴로 적음, (2) 색을 강조색 없는 먹색 한 가지로 바꾸고 링크에 가는 밑줄을 둠, 인쇄 색도 검정으로, (3) 줄 제목을 보통 굵기로 바꿈, (4) PDF 의 쪽 아래 이름과 쪽 번호를 Arial 꼬리말에서 `@page` 여백 상자로 옮겨 본문 글꼴로 찍고 인쇄 배율을 0.78 에서 0.74 로 고침(9쪽 그대로), tools/build_pdf.py 의 글꼴 검사 목록과 꼬리말을 그에 맞춤, (5) 좁은 화면의 바로가기에서 Journal 을 감추고 번호는 넓은 화면에서만 보이게 함(글자 폭이 넓어져 한 줄에 들어가지 않았음), (6) Claude 검색용 설명 줄의 꼴 설명을 고침, 10절(글꼴과 색)을 더하고 8절, 9절을 고침, 본문 내용은 바꾸지 않음

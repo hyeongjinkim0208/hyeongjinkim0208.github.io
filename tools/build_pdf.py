@@ -10,8 +10,9 @@
 
 규칙(CV_갱신절차.md 9절)
   - 꼴은 index.html 의 @page 와 @media print 가 정한다(A4, 한 단, 모든 탭의 절을 페이지 순서대로, 밝은 색), 이 스크립트는 찍기만 한다
-  - 쪽 아래에 이름과 쪽 번호(쪽/전체)를 넣는다, 쪽 여백은 index.html 의 @page 와 같은 값을 쓴다
-  - 누리집 글꼴(Google Fonts)이 다 내려오지 않으면 실패로 끝낸다(대체 글꼴로 찍힌 PDF 를 올리지 않으려는 것)
+  - 쪽 아래의 이름과 쪽 번호(쪽/전체)도 index.html 의 @page 가 그린다(여백 상자 @bottom-left, @bottom-right, 본문과 같은 글꼴),
+    그래서 Chrome 131 이상이 필요하고 이 스크립트는 머리말과 꼬리말을 따로 넣지 않는다, 쪽 여백은 index.html 의 @page 와 같은 값을 쓴다
+  - 누리집 글꼴(jsDelivr 의 Computer Modern, Google Fonts 의 나눔명조)이 다 내려오지 않으면 실패로 끝낸다(대체 글꼴로 찍힌 PDF 를 올리지 않으려는 것)
   - 올리기는 tools/publish_pdf.sh 가 한다(GitHub Release cv-pdf 의 파일을 바꿔 끼움)
 """
 import os
@@ -25,20 +26,12 @@ DEFAULT_OUT = ROOT / "Hyeongjin_Kim_CV.pdf"
 MARGIN = {"top": "15mm", "right": "16mm", "bottom": "17mm", "left": "16mm"}  # index.html 의 @page 와 같게
 # 페이지가 쓰는 글꼴(굵기, 크기, 이름)과 검사에 쓸 글자
 FONTS = [
-    ("500 40px Newsreader", "Aa"),
-    ("400 17px 'Source Sans 3'", "Aa"),
-    ("600 17px 'Source Sans 3'", "Aa"),
-    ("400 12px 'IBM Plex Mono'", "Aa"),
-    ("500 12px 'IBM Plex Mono'", "Aa"),
-    ("400 14px 'Noto Sans KR'", "가나"),
+    ("400 18px 'Computer Modern'", "Aa"),
+    ("italic 400 18px 'Computer Modern'", "Aa"),
+    ("700 18px 'Computer Modern'", "Aa"),
+    ("400 15px 'Computer Modern Typewriter'", "Aa"),
+    ("400 14px 'Nanum Myeongjo'", "가나"),
 ]
-FOOTER = (
-    '<div style="width:100%; padding:0 16mm; display:flex; justify-content:space-between; '
-    "font-family:Arial,Helvetica,sans-serif; font-size:7.5px; letter-spacing:0.08em; color:#6A747C;\">"
-    "<span>HYEONGJIN KIM · CURRICULUM VITAE</span>"
-    '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span>'
-    "</div>"
-)
 LOAD_FONTS = """async (fonts) => {
   const missing = [];
   for (const [spec, sample] of fonts) {
@@ -67,8 +60,7 @@ def main():
             sys.exit("글꼴이 내려오지 않아 PDF 를 만들지 않음: " + ", ".join(missing))
         sections = page.evaluate("Array.from(document.querySelectorAll('.main > .section')).filter(s => getComputedStyle(s).display !== 'none').length")
         page.pdf(path=str(out), format="A4", prefer_css_page_size=True, print_background=True, margin=MARGIN,
-                 display_header_footer=True, header_template="<span></span>", footer_template=FOOTER,
-                 outline=True, tagged=True)
+                 display_header_footer=False, outline=True, tagged=True)
         browser.close()
     print(f"PDF: {out} ({out.stat().st_size:,} bytes, 절 {sections}개)" + (", 글꼴 검사 건너뜀" if local_fonts else ""))
 
